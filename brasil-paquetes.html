@@ -31,9 +31,9 @@ h2{font-size:clamp(22px,2.8vw,32px);font-weight:600;margin-bottom:12px}
 .hero p{color:#fff0f5;max-width:56ch;margin:14px 0 0;font-size:17px}
 .pass{margin-top:22px;display:flex;flex-wrap:wrap;background:#fff;color:#2a0d3d;border-radius:14px;overflow:hidden;max-width:520px;box-shadow:0 10px 0 #2a0d3d}
 .pass div{padding:10px 14px;border-right:2px dashed #d9e7e9;flex:1 1 auto}
-.pass div:last-child{border:0;background:var(--sun)}
+.pass div:last-child{border:0}
 .pass small{display:block;font-size:13px;color:#8a7194}
-.pass div:last-child small{color:#6b5a1d}
+
 .pass b{color:#2a0d3d;font-family:Unbounded,sans-serif;font-size:17px;white-space:nowrap}
 .scene{position:relative;aspect-ratio:6/4.6;width:100%}
 .scene>svg{position:absolute;inset:0;width:100%;height:100%}
@@ -230,7 +230,6 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
         <div><small>Salida</small><b>BUE ✈ BRA</b></div>
         <div><small>Fechas</small><b>29/3 – 5/4</b></div>
         <div><small>Pasajeras</small><b>3 · triple</b></div>
-        <div><small>Cumple</small><b>Jue 1/4</b></div>
       </div>
     </div>
     <div class="scene" role="img" aria-label="Postal de playa al atardecer con las polaroids de las tres amigas">
@@ -265,17 +264,17 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
           <g transform="translate(52 150) rotate(-8)"><g class="pol">
             <rect x="-10" y="-10" width="148" height="178" rx="6" fill="#fff"/>
             <svg x="0" y="0" width="128" height="128"><use href="#av0"/></svg>
-            <text x="64" y="150" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="23" fill="#2a0d3d" data-cap="0">Amiga 1</text>
+            <text x="64" y="150" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="23" fill="#2a0d3d" data-cap="0">Dannu</text>
           </g></g>
           <g transform="translate(236 120) rotate(3)"><g class="pol b">
             <rect x="-10" y="-10" width="148" height="178" rx="6" fill="#fff"/>
             <svg x="0" y="0" width="128" height="128"><use href="#av1"/></svg>
-            <text x="64" y="150" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="23" fill="#2a0d3d" data-cap="1">Amiga 2</text>
+            <text x="64" y="150" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="23" fill="#2a0d3d" data-cap="1">Ivo</text>
           </g></g>
           <g transform="translate(410 166) rotate(9)"><g class="pol c">
             <rect x="-10" y="-10" width="148" height="178" rx="6" fill="#fff"/>
             <svg x="0" y="0" width="128" height="128"><use href="#av2"/></svg>
-            <text x="64" y="150" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="23" fill="#2a0d3d" data-cap="2">Amiga 3</text>
+            <text x="64" y="150" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="23" fill="#2a0d3d" data-cap="2">Caro</text>
           </g></g>
           <g transform="translate(70 400) rotate(-6)"><rect x="-6" y="-26" width="150" height="38" rx="19" fill="#2a0d3d"/><text x="69" y="0" text-anchor="middle" font-family="Unbounded, sans-serif" font-weight="800" font-size="16" fill="#ffd84d">Brasil 2027</text></g>
         </g>
@@ -411,8 +410,10 @@ const rate=()=>+store.rate||1589;
 const arsOf=h=>h.ars||Math.round(h.p*rate());
 const av=i=>`<svg viewBox="0 0 120 120" aria-hidden="true"><use href="#av${i}"/></svg>`;
 const st={d:'',p:850,r:0,o:'p',b:false,f:false};
-let store={fav:{},votes:{},names:['Amiga 1','Amiga 2','Amiga 3'],rate:1589};
+let store={fav:{},votes:{},names:['Dannu','Ivo','Caro'],rate:1589};
+const NM=['Dannu','Ivo','Caro'];
 try{const s=JSON.parse(localStorage.getItem('brasil27')||'null');if(s)store={...store,...s}}catch(e){}
+store.names=store.names.map((n,i)=>!n||/^Amiga \d$/.test(n)?NM[i]:n);
 const save=()=>{try{localStorage.setItem('brasil27',JSON.stringify(store))}catch(e){}};
 const $=id=>document.getElementById(id);
 
@@ -502,7 +503,7 @@ $('fo').addEventListener('change',e=>{st.o=e.target.value;render()});
 $('fb').addEventListener('change',e=>{st.b=e.target.checked;render()});
 $('ff').addEventListener('change',e=>{st.f=e.target.checked;render()});
 $('reset').addEventListener('click',()=>{Object.assign(st,{d:'',p:850,r:0,o:'p',b:false,f:false});$('fd').value='';$('fp').value=850;$('fr').value='0';$('fo').value='p';$('fb').checked=false;$('ff').checked=false;render()});
-$('names').addEventListener('input',e=>{const i=e.target.dataset.n;if(i!==undefined){store.names[+i]=e.target.value||('Amiga '+(+i+1));save();render()}});
+$('names').addEventListener('input',e=>{const i=e.target.dataset.n;if(i!==undefined){store.names[+i]=e.target.value||NM[+i];save();render()}});
 $('copy').addEventListener('click',async()=>{
   const f=H.filter(h=>store.fav[h.k]||(store.votes[h.k]||[]).length);
   const txt='🌴 Trío Tropical · Brasil 29/3 al 5/4 — nuestras favoritas:\n'+(f.length?f.map(h=>`• ${dById[h.id].name} – ${h.h} (${h.r}) – ${h.approx?'≈':''}US$${h.p} / ${h.ars?'':'≈'}AR$${fmt(arsOf(h))} p/p – votos: ${(store.votes[h.k]||[]).map(i=>store.names[i]).join(', ')||'-'}\n  ${url(h)}`).join('\n'):'(todavía ninguna)');
