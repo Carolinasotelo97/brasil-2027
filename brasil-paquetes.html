@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trío Tropical · Brasil 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Shrikhand&family=Unbounded:wght@600;700;800&family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: alegre, de viaje de amigas, pero claro para decidir plata
+   IDEA: la "marca" del viaje: postal de playa con polaroids de las tres + boarding pass
+   PICTURE: escena de atardecer con mar, palmera y las 3 polaroids con avatares
+   COLOUR and TYPE: mar profundo, turquesa, sol amarillo, fucsia, naranja, verde; Shrikhand (marca) + Caveat (polaroids) + Unbounded + Figtree
+   LAYOUT: hero postal, banda amarilla con precios, filtros y tarjetas por color de destino, votación, guía, links */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf3,#1a0b24);--ink:light-dark(#2a0d3d,#fbf1ff);--mut:light-dark(#6b5577,#cdb6d8);
+--sea:#2a0d3d;--hot:#ff3d7f;--turq:#00b86b;--sun:#ffd84d;--coral:#ff5a36;--pink:#ff3d7f;--palm:#00b86b;
+--card:light-dark(#ffffff,#2a1638);--line:light-dark(#f3e3d3,#43285a);--soft:light-dark(#fff1d6,#341c45)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:Unbounded,Figtree,sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,4.2vw,46px);font-weight:800}
+h2{font-size:clamp(22px,2.8vw,32px);font-weight:600;margin-bottom:12px}
+.brand{font-family:Shrikhand,Unbounded,cursive;color:var(--sun);font-size:clamp(36px,5.6vw,66px);line-height:1.1;margin:0 0 12px;transform:rotate(-3deg);transform-origin:left;display:inline-block;text-shadow:4px 4px 0 #2a0d3d}
+/* hero */
+.hero{background:var(--hot);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero p{color:#fff0f5;max-width:56ch;margin:14px 0 0;font-size:17px}
+.pass{margin-top:22px;display:flex;flex-wrap:wrap;background:#fff;color:#2a0d3d;border-radius:14px;overflow:hidden;max-width:520px;box-shadow:0 10px 0 #2a0d3d}
+.pass div{padding:10px 14px;border-right:2px dashed #d9e7e9;flex:1 1 auto}
+.pass div:last-child{border:0;background:var(--sun)}
+.pass small{display:block;font-size:13px;color:#8a7194}
+.pass div:last-child small{color:#6b5a1d}
+.pass b{color:#2a0d3d;font-family:Unbounded,sans-serif;font-size:17px;white-space:nowrap}
+.scene{position:relative;aspect-ratio:6/4.6;width:100%}
+.scene>svg{position:absolute;inset:0;width:100%;height:100%}
+.wave{height:28px;background:var(--sun);-webkit-mask:radial-gradient(18px 16px at 50% 0,#0000 98%,#000) 0 0/36px 100% repeat-x;mask:radial-gradient(18px 16px at 50% 0,#0000 98%,#000) 0 0/36px 100% repeat-x;margin-top:-27px;position:relative}
+/* price band */
+.sunband{background:var(--sun);color:#2a0d3d}
+.sunband .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(18px,4vw,48px);align-items:start}
+.sunband p{margin:0;color:#3d4f52}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:10em minmax(0,1fr) 7.6em;gap:10px;align-items:center;background:none;border:0;color:inherit;font:inherit;padding:3px 0;cursor:pointer;text-align:left;min-height:44px}
+.bar .t{height:30px;border-radius:999px;background:rgba(255,255,255,.65);position:relative;overflow:hidden}
+.bar .f{position:absolute;inset:0 auto 0 0;border-radius:999px;transition:width .6s cubic-bezier(.3,1.4,.5,1)}
+.bar.on .t{outline:3px solid #2a0d3d}
+.bar .p{text-align:right;font-weight:800;white-space:nowrap;font-size:17px;line-height:1.2}.bar .p small{display:block;font-size:13px;font-weight:700;color:#5b4a2c}
+.bar .n{font-weight:800}
+.bar small{display:block;color:#5b5a3c;font-size:13px;font-weight:500}
+.bar:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.note{font-size:13px;margin-top:10px;color:#5b5a3c}
+/* filters + cards */
+.filters{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:end;background:var(--soft);border-radius:18px;padding:16px 18px;border:2px solid var(--line)}
+.filters label{display:grid;gap:4px;font-size:14px;color:var(--mut);font-weight:500}
+select,input[type=text],input[type=number]{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+input[type=range]{width:200px;accent-color:var(--coral);min-height:44px}
+.chk{display:flex!important;align-items:center;gap:8px;min-height:44px;color:var(--ink)!important}
+.chk input{width:20px;height:20px;accent-color:var(--coral)}
+.count{margin:16px 0 10px;color:var(--mut);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:18px}
+.c{background:var(--card);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 0 var(--line);border:2px solid var(--line)}
+.ch{background:var(--dc);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.ch b{font-family:Unbounded,sans-serif;font-weight:700;font-size:17px;line-height:1.2}
+.ch span{font-size:13px;font-weight:700;background:rgba(255,255,255,.22);padding:2px 10px;border-radius:999px;white-space:nowrap}
+.cb{padding:14px 16px;display:grid;gap:8px;flex:1}
+.cb h3{margin:0;font-size:18px;line-height:1.25}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;border-radius:8px;padding:2px 8px;background:var(--soft);white-space:nowrap}
+.tag.r{background:var(--sea);color:#fff;font-weight:800}
+.price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.price strong{font-size:28px;font-family:Unbounded,sans-serif;font-weight:800;white-space:nowrap;color:var(--dc)}
+.price span{color:var(--mut);font-size:14px;white-space:nowrap}
+.sm{font-size:14px;color:var(--mut)}
+.ars{font-size:15px;background:var(--soft);border-radius:10px;padding:6px 10px}.ars b{font-size:17px}.ars em{font-style:normal;color:var(--mut);font-size:13px}
+.cf{display:flex;gap:8px;padding:0 16px 16px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;border-radius:12px;font:inherit;font-weight:800;font-size:15px;text-decoration:none;cursor:pointer;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.btn.go{background:var(--coral);border-color:var(--coral);color:#fff;flex:1}
+.btn.fav{font-size:20px;width:48px;padding:0}
+.btn.fav[aria-pressed=true]{background:var(--pink);color:#fff;border-color:var(--pink)}
+.votes{display:flex;gap:6px;flex-wrap:wrap}
+.vote{min-height:40px;font-size:13px;padding:0 10px 0 3px;border-radius:999px;font-weight:700}
+.vote svg{width:32px;height:32px;border-radius:50%;flex:none}
+.vote[aria-pressed=true]{background:var(--turq);color:#fff;border-color:var(--turq)}
+.empty{padding:30px;text-align:center;color:var(--mut);border:2px dashed var(--line);border-radius:18px}
+/* vote section */
+.short{background:#2a0d3d;color:#fff}.short p{color:#ecd9f5}
+.short p{max-width:70ch}
+.names{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0}
+.nm{display:flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:6px 8px 6px 6px;box-shadow:0 5px 0 var(--hot)}
+.nm svg{width:58px;height:58px;border-radius:50%;flex:none}
+.nm input{width:140px;border:0;background:#fff3f7;color:#2a0d3d}
+table{width:100%;border-collapse:collapse;background:#fff;color:#2a0d3d;border-radius:16px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid #f6d6de;text-align:left;vertical-align:top}
+th{background:#ffe4ea;font-size:14px}
+td.num{text-align:right;white-space:nowrap;font-weight:800}
+.dest{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.d{background:var(--card);border-radius:20px;overflow:hidden;border:2px solid var(--line)}
+.d header{background:var(--dc);color:#fff;padding:12px 16px;font-family:Unbounded,sans-serif;font-weight:700;font-size:18px}
+.d div{padding:12px 16px}
+.d p{margin:6px 0;font-size:15px}
+.d a{color:inherit;font-weight:800}
+.links{background:var(--turq);color:#06281a}
+.links a{color:inherit;font-weight:700}
+.links li{margin:6px 0}
+footer{font-size:14px;color:var(--mut)}
+.short .btn.go{flex:none}
+@media(max-width:860px){.hero .wrap,.sunband .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.bar{grid-template-columns:7.2em minmax(0,1fr) 6.6em}.bar .n small{display:none}input[type=range]{width:100%}.filters label{flex:1 1 140px}.nm{flex:1 1 100%}.pass div{flex:1 1 45%;border-bottom:2px dashed #d9e7e9}.nm input{flex:1;width:auto}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid #f6d6de}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:calc(8em + 12px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:#8a7194}.stack td:empty{display:none}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.pol{animation:bob 5s ease-in-out infinite}.pol.b{animation-delay:-1.6s}.pol.c{animation-delay:-3.2s}
+@media(prefers-reduced-motion:reduce){.pol{animation:none}.bar .f{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<!-- avatares ilustrados de las tres -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="h3g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2118"/><stop offset=".55" stop-color="#5a301f"/><stop offset="1" stop-color="#9a5530"/></linearGradient>
+  <symbol id="av0" viewBox="0 0 120 120">
+   <rect width="120" height="120" fill="#8fe3ff"/>
+   <path d="M29 60C26 31 43 19 60 19S94 31 91 60L93 93C86 97 79 95 74 91H46C41 96 33 97 27 93Z" fill="#2b1a14"/>
+   <rect x="52" y="78" width="16" height="20" fill="#d39a72"/>
+   <path d="M18 120C20 101 38 94 60 94S100 101 102 120Z" fill="#d9a07a"/>
+   <path d="M30 120C31 109 41 105 60 107S89 109 90 120Z" fill="#fff"/>
+   <path d="M41 107L44 95M79 107L76 95" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+   <ellipse cx="38.5" cy="61" rx="4" ry="6" fill="#d39a72"/><ellipse cx="81.5" cy="61" rx="4" ry="6" fill="#d39a72"/>
+   <ellipse cx="60" cy="58" rx="22" ry="26" fill="#d9a07a"/>
+   <path d="M37 54C37 36 48 28 60 28S83 36 83 54C80 45 72 40 60 40S41 45 37 54Z" fill="#2b1a14"/>
+   <path d="M37 47C43 31 77 31 83 47L82 52C75 38 45 38 38 52Z" fill="#2f5d3a"/>
+   <path d="M45 52Q51 49 56 52M64 52Q69 49 75 52" stroke="#2b1a14" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+   <path d="M47 59Q51 55 55 59M65 59Q69 55 73 59" stroke="#2b1a14" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+   <path d="M58 61Q60 66 62 64" stroke="#b97a58" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+   <path d="M47 69Q60 84 73 69Z" fill="#8b2f39"/><path d="M48 69.5Q60 73 72 69.5L70.5 72Q60 75 49.5 72Z" fill="#fff"/>
+   <circle cx="46" cy="66" r="4" fill="#ff7b7b" opacity=".35"/><circle cx="74" cy="66" r="4" fill="#ff7b7b" opacity=".35"/>
+  </symbol>
+  <symbol id="av1" viewBox="0 0 120 120">
+   <rect width="120" height="120" fill="#ffd84d"/>
+   <path d="M57 22C35 15 19 34 24 58C27 78 19 97 25 120H41C36 100 41 80 39 62C37 44 44 32 58 30Z" fill="#1c120e"/>
+   <path d="M31 70C29 84 31 100 30 116" stroke="#3a2620" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/>
+   <rect x="52" y="78" width="16" height="20" fill="#b9805c"/>
+   <path d="M14 120C16 100 36 92 60 92S104 100 106 120Z" fill="#b99bc8"/>
+   <path d="M46 93Q60 101 74 93" stroke="#a084b0" stroke-width="4" fill="none" stroke-linecap="round"/>
+   <path d="M38 80C34 92 36 104 34 120H42C42 106 40 94 44 84Z" fill="#1c120e"/>
+   <ellipse cx="38.5" cy="60" rx="4" ry="6" fill="#b9805c"/><ellipse cx="81.5" cy="60" rx="4" ry="6" fill="#b9805c"/>
+   <path d="M38 56C38 40 48 31 60 31S82 40 82 56C82 73 72 85 60 85S38 73 38 56Z" fill="#c99068"/>
+   <circle cx="38.5" cy="69" r="3.4" fill="none" stroke="#f2c14e" stroke-width="1.8"/><circle cx="81.5" cy="69" r="3.4" fill="none" stroke="#f2c14e" stroke-width="1.8"/>
+   <path d="M37.5 55C36 34 47 23 61 23S85 34 82.5 55C80 42 72 34 60 34S40 42 37.5 55Z" fill="#1c120e"/>
+   <path d="M47 29Q57 25 68 28" stroke="#4a3128" stroke-width="2" fill="none" stroke-linecap="round"/>
+   <ellipse cx="57" cy="22" rx="7" ry="4" fill="#b99bc8"/>
+   <path d="M44 49.5Q50 46 56 48.5M64 48.5Q70 46 76 49.5" stroke="#1c120e" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+   <path d="M45.5 57Q50.5 52 55.5 57M64.5 57Q69.5 52 74.5 57" stroke="#1c120e" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+   <path d="M45.6 56.6L43.4 55.2M74.4 56.6L76.6 55.2" stroke="#1c120e" stroke-width="1.6" stroke-linecap="round"/>
+   <path d="M58.5 61Q60.5 65.5 62.5 63.8" stroke="#9e6a4c" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+   <path d="M47.5 68Q60 83 72.5 68Q60 71.5 47.5 68Z" fill="#9b3442"/>
+   <path d="M49 68.6Q60 71.8 71 68.6L69.6 71.3Q60 74.2 50.4 71.3Z" fill="#fff"/>
+   <ellipse cx="45" cy="64.5" rx="4.5" ry="3" fill="#ff6f86" opacity=".35"/><ellipse cx="75" cy="64.5" rx="4.5" ry="3" fill="#ff6f86" opacity=".35"/>
+  </symbol>
+  <symbol id="av2" viewBox="0 0 120 120">
+   <rect width="120" height="120" fill="#ffb0cc"/>
+   <path d="M33 54C31 30 45 19 60 19S89 30 87 54C88 74 92 96 95 120H25C28 96 32 74 33 54Z" fill="url(#h3g)"/>
+   <rect x="52" y="78" width="16" height="20" fill="#e9b796"/>
+   <path d="M20 120C22 101 39 94 60 94S98 101 100 120Z" fill="#fbf7fa"/>
+   <path d="M49 94.5Q60 101 71 94.5" stroke="#ece3ea" stroke-width="3" fill="none"/>
+   <path d="M47.5 95Q60 111 72.5 95" stroke="#c4c8cf" stroke-width="1.3" fill="none"/>
+   <path d="M60 103c-2.1 0-3.3 1.5-3.3 3.4 0 2.5 1.5 4.4 3.3 5.4 1.8-1 3.3-2.9 3.3-5.4 0-1.9-1.2-3.4-3.3-3.4z" fill="#c4c8cf"/>
+   <path d="M38 56C38 40 48 31 60 31S82 40 82 56C82 73 72 85 60 85S38 73 38 56Z" fill="#f3c7a8"/>
+   <path d="M60 24C46 24 37 34 36 52C35 64 36 82 33 104C40 94 42 72 44 57C47 42 53 32 60 27.5ZM60 24C74 24 83 34 84 52C85 64 84 82 87 104C80 94 78 72 76 57C73 42 67 32 60 27.5Z" fill="url(#h3g)"/>
+   <path d="M33.5 72C33 86 31 98 29 112M86.5 72C87 86 89 98 91 112" stroke="#b9683a" stroke-width="2" fill="none" stroke-linecap="round" opacity=".55"/>
+   <circle cx="38.5" cy="72" r="3" fill="none" stroke="#c4c8cf" stroke-width="1.5"/>
+   <path d="M44.5 50.6Q50 46.4 56.2 49.4L55.8 51.3Q50 49 45.2 52.2Z" fill="#2a1812"/>
+   <path d="M75.5 50.6Q70 46.4 63.8 49.4L64.2 51.3Q70 49 74.8 52.2Z" fill="#2a1812"/>
+   <path d="M45.5 57.6Q50.5 53 55.5 57.6Q50.5 61.2 45.5 57.6Z" fill="#fff"/><path d="M74.5 57.6Q69.5 53 64.5 57.6Q69.5 61.2 74.5 57.6Z" fill="#fff"/>
+   <circle cx="50.6" cy="57.4" r="2.7" fill="#5a3422"/><circle cx="69.4" cy="57.4" r="2.7" fill="#5a3422"/>
+   <circle cx="50.6" cy="57.4" r="1.3" fill="#1a0f0b"/><circle cx="69.4" cy="57.4" r="1.3" fill="#1a0f0b"/>
+   <circle cx="51.5" cy="56.4" r=".8" fill="#fff"/><circle cx="70.3" cy="56.4" r=".8" fill="#fff"/>
+   <path d="M45 57.4Q50.5 52.4 56 57.1M75 57.4Q69.5 52.4 64 57.1" stroke="#1a0f0b" stroke-width="1.9" fill="none" stroke-linecap="round"/>
+   <path d="M45.2 57.3L43.2 55.6M74.8 57.3L76.8 55.6" stroke="#1a0f0b" stroke-width="1.5" stroke-linecap="round"/>
+   <path d="M59 61Q58.2 65.8 60.8 66.3" stroke="#c99474" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+   <circle cx="57.9" cy="66.4" r=".9" fill="none" stroke="#c9ced6" stroke-width=".8"/>
+   <path d="M52.5 71.2Q56.5 69.2 60 70.6Q63.5 69.2 67.5 71.2Q60 77.4 52.5 71.2Z" fill="#e27f90"/>
+   <path d="M53 71.4Q60 73.4 67 71.4" stroke="#b85a6a" stroke-width=".9" fill="none" stroke-linecap="round"/>
+   <ellipse cx="46" cy="65" rx="4.5" ry="2.8" fill="#ff7d8f" opacity=".3"/><ellipse cx="74" cy="65" rx="4.5" ry="2.8" fill="#ff7d8f" opacity=".3"/>
+  </symbol>
+ </defs>
+</svg>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <p class="brand" style="margin-top:0">Trío Tropical</p>
+      <h1>Brasil para el cumple: 7 playas desde US$355 por persona</h1>
+      <p>Paquetes con vuelo y alojamiento desde Buenos Aires, del lunes 29 de marzo al lunes 5 de abril de 2027: 7 noches justo después de Pascua, con el cumple el jueves 1 de abril.</p>
+      <div class="pass" aria-label="Datos del viaje">
+        <div><small>Salida</small><b>BUE ✈ BRA</b></div>
+        <div><small>Fechas</small><b>29/3 – 5/4</b></div>
+        <div><small>Pasajeras</small><b>3 · triple</b></div>
+        <div><small>Cumple</small><b>Jue 1/4</b></div>
+      </div>
+    </div>
+    <div class="scene" role="img" aria-label="Postal de playa al atardecer con las polaroids de las tres amigas">
+      <svg viewBox="0 0 600 460" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a1a"/><stop offset=".6" stop-color="#ffab2e"/><stop offset="1" stop-color="#ffd84d"/></linearGradient>
+          <clipPath id="frame"><rect x="10" y="10" width="580" height="440" rx="36"/></clipPath>
+          <clipPath id="ph"><rect x="0" y="0" width="128" height="128" rx="4"/></clipPath>
+        </defs>
+        <g clip-path="url(#frame)">
+          <rect width="600" height="460" fill="url(#sky)"/>
+          <circle cx="300" cy="232" r="96" fill="#ffe27a"/><circle cx="300" cy="232" r="70" fill="#fff4c2"/>
+          <path d="M0 236H600V460H0Z" fill="#1fc8ea"/>
+          <path d="M0 236H600V262Q450 248 300 262T0 262Z" fill="#14a6d6"/>
+          <g stroke="#d6f6ff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".8">
+            <path d="M60 290q20-10 40 0"/><path d="M420 280q20-10 40 0"/><path d="M220 300q16-8 32 0"/><path d="M500 320q20-10 40 0"/>
+          </g>
+          <path d="M0 360Q160 330 320 352T600 340V460H0Z" fill="#ffe7b0"/>
+          <path d="M0 384Q170 360 330 380T600 372V460H0Z" fill="#ffd98a"/>
+          <g>
+            <path d="M548 470C540 380 528 300 498 214" stroke="#7a4b2a" stroke-width="13" fill="none" stroke-linecap="round"/>
+            <g fill="#00b86b">
+              <path d="M498 214C470 190 430 192 404 214C440 204 470 210 498 222Z"/>
+              <path d="M498 214C486 178 452 162 420 168C452 178 476 194 494 222Z"/>
+              <path d="M498 214C510 178 540 166 574 172C544 182 518 196 502 222Z"/>
+              <path d="M498 214C530 200 566 210 590 236C556 222 528 218 502 222Z"/>
+              <path d="M498 214C500 186 492 160 476 146C488 170 490 194 494 220Z"/>
+            </g>
+            <circle cx="494" cy="226" r="7" fill="#7a4b2a"/><circle cx="505" cy="228" r="7" fill="#6a3f22"/>
+          </g>
+          <g fill="none" stroke="#7a2e2e" stroke-width="3" stroke-linecap="round"><path d="M110 92q10-9 20 0q10-9 20 0"/><path d="M180 64q7-6 14 0q7-6 14 0"/></g>
+          <g transform="translate(52 150) rotate(-8)"><g class="pol">
+            <rect x="-10" y="-10" width="148" height="178" rx="6" fill="#fff"/>
+            <svg x="0" y="0" width="128" height="128"><use href="#av0"/></svg>
+            <text x="64" y="150" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="23" fill="#2a0d3d" data-cap="0">Amiga 1</text>
+          </g></g>
+          <g transform="translate(236 120) rotate(3)"><g class="pol b">
+            <rect x="-10" y="-10" width="148" height="178" rx="6" fill="#fff"/>
+            <svg x="0" y="0" width="128" height="128"><use href="#av1"/></svg>
+            <text x="64" y="150" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="23" fill="#2a0d3d" data-cap="1">Amiga 2</text>
+          </g></g>
+          <g transform="translate(410 166) rotate(9)"><g class="pol c">
+            <rect x="-10" y="-10" width="148" height="178" rx="6" fill="#fff"/>
+            <svg x="0" y="0" width="128" height="128"><use href="#av2"/></svg>
+            <text x="64" y="150" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="23" fill="#2a0d3d" data-cap="2">Amiga 3</text>
+          </g></g>
+          <g transform="translate(70 400) rotate(-6)"><rect x="-6" y="-26" width="150" height="38" rx="19" fill="#2a0d3d"/><text x="69" y="0" text-anchor="middle" font-family="Unbounded, sans-serif" font-weight="800" font-size="16" fill="#ffd84d">Brasil 2027</text></g>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+<div class="wave" aria-hidden="true"></div>
+
+<section class="band sunband"><div class="wrap">
+  <div>
+    <h2>¿Cuánto sale cada playa?</h2>
+    <p>El paquete más barato de cada destino, por persona, con vuelo y 7 noches. Tocá una barra para ver solo las opciones de ese destino.</p>
+    <p class="note">Debajo de cada precio, el equivalente aproximado en pesos. Precios consultados en Despegar el 27/11/2026. Cambian todos los días.</p>
+  </div>
+  <div class="bars" id="bars"></div>
+</div></section>
+
+<main>
+<section class="band"><div class="wrap">
+  <h2>Todas las opciones</h2>
+  <form class="filters" onsubmit="return false">
+    <label>Destino<select id="fd"><option value="">Todos</option></select></label>
+    <label><span>Hasta US$<b id="fpv"></b> por persona (≈ AR$<b id="fpa"></b>)</span><input type="range" id="fp" min="350" max="850" step="10" value="850"></label>
+    <label>Puntaje mínimo<select id="fr"><option value="0">Cualquiera</option><option value="8">8+</option><option value="8.5">8,5+</option><option value="9">9+</option></select></label>
+    <label>Dólar (AR$ por US$)<input type="number" id="fx" min="500" max="5000" step="1" inputmode="numeric" style="width:120px"></label>
+    <label>Ordenar<select id="fo"><option value="p">Precio: menor a mayor</option><option value="r">Mejor puntuado</option><option value="v">Mejor relación precio/puntaje</option></select></label>
+    <label class="chk"><input type="checkbox" id="fb"> Solo con desayuno confirmado</label>
+    <label class="chk"><input type="checkbox" id="ff"> Solo favoritas</label>
+    <button type="button" class="btn" id="reset">Limpiar</button>
+  </form>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band short"><div class="wrap">
+  <h2>La votación de las tres</h2>
+  <p>Pongan sus nombres al lado de cada avatar, marquen ♥ en las que les gustan y voten en cada tarjeta. Queda guardado solo en este navegador. Para decidir juntas, cada una vota en su celu y después se pasan la lista con el botón de copiar.</p>
+  <div class="names" id="names"></div>
+  <div id="shortlist"></div>
+  <p><button type="button" class="btn go" id="copy">Copiar favoritas para WhatsApp</button> <span id="copied" role="status"></span></p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Cómo es cada destino</h2>
+  <div class="dest" id="dest"></div>
+</div></section>
+
+<section class="band links"><div class="wrap">
+  <h2>Más links para seguir buscando</h2>
+  <ul>
+    <li><a href="https://promociones-aereas.com.ar/paquetes/paquetes-a-brasil">Promociones Aéreas: paquetes a Brasil</a>. Publican ofertas casi todos los días, muchas en base triple.</li>
+    <li><a href="https://www.atrapalo.com.ar/paquetes/viajes/brasil_d1651.html">Atrápalo: paquetes a Brasil</a></li>
+    <li><a href="https://www.turismocity.com.ar/">Turismocity</a>, para comparar vuelos y paquetes.</li>
+    <li>Ofertas fijas de Despegar: <a href="https://www.despegar.com.ar/paquetes/pr1/paquetes-a-praia+da+pipa">Pipa</a> · <a href="https://www.despegar.com.ar/paquetes/bue/fln/paquetes-a-florianopolis-desde-buenos+aires">Florianópolis</a> · <a href="https://www.despegar.com.ar/paquetes/bue/mcz/paquetes-a-maceio">Maceió</a> · <a href="https://www.despegar.com.ar/paquetes/bue/pg1/paquetes-a-porto+de+galinhas">Porto de Galinhas</a> · <a href="https://www.despegar.com.ar/paquetes/bue/bzc/paquetes-a-buzios-desde-buenos+aires">Búzios</a></li>
+  </ul>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  Precios por persona en habitación triple, tomados de Despegar el 27/11/2026 para salida el 29/03/2027 y regreso el 05/04/2027. En Florianópolis algunos valores son pagando con Transferencia DEBIN; con otros medios salen alrededor de un 4% más. En Arraial do Cabo y Río la web mostró pesos: el valor en dólares es aproximado (AR$1.589 = US$1, el tipo que usó Despegar para Búzios ese día). Los precios en pesos marcados con "≈" salen de multiplicar el precio en dólares por el tipo de cambio del filtro "Dólar" (de entrada, AR$1.589, el de Despegar ese día); si lo cambian, se recalculan todos. Los traslados del aeropuerto al hotel no están incluidos salvo que el paquete lo diga.
+</div></footer>
+
+<script>
+{
+const S='https://www.despegar.com.ar/trip/start/FH/';
+const D=[
+ {id:'fln',name:'Florianópolis',c:'#2f6bff',path:'CIT_982/CIT_2261/2027-03-29/2027-04-05/CIT_2261/2027-03-29/2027-04-05/3',
+  fl:'Directo · ida EZE 05:30 → 07:30 · vuelta 17:15 → AEP 19:30',nights:7,
+  txt:'La más cerca (2 h de vuelo directo) y de las más tranquilas para moverse entre amigas. Conviene quedarse en el norte de la isla (Canasvieiras, Ingleses, Jurerê) o en Lagoa da Conceição, que tiene la mejor salida de noche para el cumple. En abril el agua ya empieza a refrescar.',trf:'Aeropuerto a los hoteles del norte: 30–45 min.'},
+ {id:'mcz',name:'Maceió',c:'#00a862',path:'BUE/MCZ/2027-03-29/2027-04-05/MCZ/2027-03-29/2027-04-05/3',
+  fl:'Directo · ida EZE 05:30 → 11:00 · vuelta 12:10 → EZE 17:34',nights:7,
+  txt:'Agua turquesa, piscinas naturales y una costanera (Pajuçara, Ponta Verde, Jatiúca) muy caminable y con mucho turismo. Desde ahí salen excursiones a Maragogi y São Miguel dos Milagres. Abril es el comienzo de la temporada de lluvias en el Nordeste: suelen ser chaparrones cortos.',trf:'Aeropuerto a la costanera: unos 30 min.'},
+ {id:'pdg',name:'Porto de Galinhas',c:'#ff8a00',path:'BUE/REC/2027-03-29/2027-04-05/PG1/2027-03-29/2027-04-05/3',
+  fl:'1 escala · ida AEP 21:45 → REC 10:15 (+1) · vuelta 04:00 → AEP 12:00',nights:6,
+  txt:'Pueblito chico y lleno de turistas, todo se hace caminando y es fácil para ir solas. Piscinas naturales con peces cuando baja la marea. Ojo: el vuelo que eligió Despegar tiene escala y sale de noche, así que es 1 noche menos (6). Desde "Cambiar vuelo" se puede probar un directo.',trf:'Aeropuerto de Recife a Porto: 1 h aprox.'},
+ {id:'pip',name:'Praia da Pipa',c:'#ff3d7f',path:'CIT_982/CIT_4971/2027-03-29/2027-04-05/CIT_5875/2027-03-29/2027-04-05/3',
+  fl:'Directo a Natal · ida AEP 04:15 → 09:35 · vuelta 10:45 → AEP 16:30',nights:7,
+  txt:'El pueblito con más onda: acantilados, delfines en la Baía dos Golfinhos y una calle principal llena de bares y restaurantes, ideal para festejar el cumple. Es muy turístico y se recorre caminando. Las pousadas mejor puntuadas están cerca del centro.',trf:'Aeropuerto de Natal a Pipa: 1 h 30 aprox.'},
+ {id:'bzc',name:'Búzios',c:'#9b3dff',path:'BUE/RIO/2027-03-29/2027-04-05/BZC/2027-03-29/2027-04-05/3',
+  fl:'Directo a Río · ida EZE 06:32 → GIG 09:30 · vuelta 14:50 → AEP 18:10',nights:7,
+  txt:'Muchísimas playas cerca y la Rua das Pedras para salir de noche, con mucho turismo argentino. Es de los lugares más tranquilos de la zona de Río. Geribá y Ferradura son buenas zonas para alojarse.',trf:'Aeropuerto de Río a Búzios: 2 h 30 a 3 h (conviene un transfer compartido).'},
+ {id:'arr',name:'Arraial do Cabo',c:'#00a9d6',path:'BUE/RIO/2027-03-29/2027-04-05/AC1/2027-03-29/2027-04-05/3',
+  fl:'Directo a Río · ida EZE 06:32 → GIG 09:30 · vuelta 14:50 → AEP 18:10',nights:7,
+  txt:'El agua más turquesa del sur de Brasil (Prainha, Praia do Forno, paseo en barco). Es más sencillo y de pueblo que Búzios, que queda a 40 min para ir un día. El agua es fría para ser Brasil.',trf:'Aeropuerto de Río a Arraial: 2 h 30 a 3 h.'},
+ {id:'rio',name:'Río de Janeiro',c:'#e63946',path:'BUE/RIO/2027-03-29/2027-04-05/RIO/2027-03-29/2027-04-05/3',
+  fl:'Directo · ida EZE 06:32 → GIG 09:30 · vuelta 14:50 → AEP 18:10',nights:7,
+  txt:'La que más cosas tiene para hacer (Cristo, Pan de Azúcar, Lapa de noche), pero también la que pide más cuidado: alojarse en Copacabana o Ipanema, moverse en Uber de noche y no andar con el celular a la vista en la playa.',trf:'Aeropuerto a Copacabana: 40 a 60 min.'}
+];
+const B=s=>({id:s[0],h:s[1],r:s[2],zone:s[3],p:s[4],bk:s[5],ars:s[6]||0,approx:!!s[6]});
+const H=[
+ ['fln','Pousada Asa Delta Jurerê',9.3,'Jurerê',355,0],['fln','Saint Germain - Lagoa da Conceição',9.5,'Lagoa da Conceição',370,0],
+ ['fln','HANNA San Diego Hotel',9.0,'Florianópolis',385,1],['fln',"HANNA Marina's Palace Hotel",8.2,'Canasvieiras',424,1],
+ ['fln','Caravaggio Praia Hotel',9.1,'Canasvieiras',432,1],['fln','Hotel e Pousada Favareto',9.1,'Ingleses',457,1],
+ ['fln','Slaviero Hotel Ingleses',9.1,'Frente a la playa de Ingleses',543,1],
+ ['mcz','Reymar Express',8.7,'Cerca del Parque Shopping',634,1],['mcz','Intercity Maceió',8.3,'Maceió',646,0],
+ ['mcz','NWTs Estúdios',9.4,'Maceió',647,0],['mcz','Acqua Inn Maceió',8.8,'Ponta Verde',673,1],
+ ['mcz','Ritz Suítes Grand Hotel Boutique',7.8,'Maceió',716,1],['mcz','Tambaqui Praia Hotel',9.3,'Costanera',731,1],
+ ['mcz','Hotel Brisa Suites',9.2,'Frente a la playa Pajuçara',784,1],['mcz','Sais Beach Living Hotel',9.8,'Maceió',800,0],
+ ['pdg','Pousada Naala',8.2,'Porto de Galinhas',491,1],['pdg','Pousada Hibiscus',8.1,'Porto de Galinhas',529,1],
+ ['pdg','Pousada Praia de Porto',8.5,'Porto de Galinhas',531,1],['pdg','Espaço Viana',9.3,'Porto de Galinhas',574,1],
+ ['pdg','Pousada Porto Verano',9.1,'Porto de Galinhas',575,1],['pdg','Pousada São Jorge',9.3,'Porto de Galinhas',588,1],
+ ['pdg','Pousada Ondas do Mar',8.8,'Porto de Galinhas',599,1],['pdg','Kembali Hotel (solo adultos)',9.0,'Porto de Galinhas',743,1],
+ ['pip','Brasil Tropical Village',9.4,'Pipa',595,1],['pip','Pousada Pipa Bela',9.5,'Pipa',630,1],
+ ['pip','Xamã Senses',9.2,'Pipa',636,1],['pip','Pousada Arriba Pipa',9.3,'Pipa',643,1],
+ ['pip','Pousada Cavalo Marinho',9.4,'Pipa',647,1],['pip','Sun Bay Hotéis Pipa',7.8,'Pipa',649,1],
+ ['pip','Harmonia Flats',9.9,'Pipa',669,1],['pip','Pipa Lagoa Hotel',8.7,'Pipa',671,1],
+ ['bzc','HANNA Búzios Al Mare Hotel',9.0,'Búzios',423,1],['bzc','Pousada Bemtevi em Búzios',8.2,'Ferradura',449,1],
+ ['bzc','Gambá Casa Boutique',9.6,'Bosque de Geribá',453,1],['bzc','Pousada dos Coqueiros Búzios',8.4,'Cerca de Praia Tartaruga',476,1],
+ ['bzc','Solar dos Corais',8.8,'Ferradura',479,1],
+ ['arr','Pousada Paraíso dos Corais',7.8,'Arraial do Cabo',448,1,712332],['arr','Pousada Mirante da Prainha',8.7,'Cerca de Prainha',480,1,763039],
+ ['arr','Pousada Xerxes',8.5,'Cerca de Praia Grande',481,1,764447],['arr','Pousada Bougainville',9.2,'Vila Canaã',485,1,770335],
+ ['arr','Pousada Central de Arraial',9.6,'Centro',512,1,813092],['arr','Canoa dos Anjos Suítes',9.5,'Macedônia',543,1,863034],
+ ['rio','Maroca Rio',8.6,'Copacabana',461,1,732864],['rio','ibis budget Rio de Janeiro',8.4,'Río de Janeiro',528,1,839718],
+ ['rio','Jo&Joe Rio de Janeiro',9.2,'Cosme Velho',532,1,844693],['rio','Hotel Atlântico Rio',9.0,'Copacabana',568,1,902237],
+ ['rio','Rondônia Palace Hotel',8.6,'Copacabana',580,1,921727]
+].map(B).map((h,i)=>({...h,k:'h'+i}));
+const dById=Object.fromEntries(D.map(d=>[d.id,d]));
+const url=h=>S+dById[h.id].path+'?from=PSB&nw=true&currency=USD&hotel_name='+encodeURIComponent(h.h.replace(/ \(.*\)/,''));
+const durl=(d,bk)=>S+d.path+'?from=PSB&nw=true&currency=USD&sorting=total_price_ascending'+(bk?'&meal_plans=B':'');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n.toLocaleString('es-AR');
+const rate=()=>+store.rate||1589;
+const arsOf=h=>h.ars||Math.round(h.p*rate());
+const av=i=>`<svg viewBox="0 0 120 120" aria-hidden="true"><use href="#av${i}"/></svg>`;
+const st={d:'',p:850,r:0,o:'p',b:false,f:false};
+let store={fav:{},votes:{},names:['Amiga 1','Amiga 2','Amiga 3'],rate:1589};
+try{const s=JSON.parse(localStorage.getItem('brasil27')||'null');if(s)store={...store,...s}}catch(e){}
+const save=()=>{try{localStorage.setItem('brasil27',JSON.stringify(store))}catch(e){}};
+const $=id=>document.getElementById(id);
+
+const mins=D.map(d=>{const c=H.filter(h=>h.id===d.id).sort((a,b)=>a.p-b.p)[0];return{d,min:c.p,h:c}}).sort((a,b)=>a.min-b.min);
+const maxMin=Math.max(...mins.map(m=>m.min));
+function drawBars(){
+  $('bars').innerHTML=mins.map(m=>`<button type="button" class="bar${st.d===m.d.id?' on':''}" data-d="${m.d.id}" aria-pressed="${st.d===m.d.id}"><span class="n">${esc(m.d.name)}<small>${esc(m.d.fl.split(' · ')[0])}</small></span><span class="t"><span class="f" style="width:${Math.round(m.min/maxMin*100)}%;background:${m.d.c}"></span></span><span class="p">US$${m.min}<small>${m.h.ars?'':'≈ '}AR$${fmt(arsOf(m.h))}</small></span></button>`).join('');
+}
+$('fd').innerHTML+=D.map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join('');
+
+function card(h){
+  const d=dById[h.id],v=store.votes[h.k]||[];
+  return `<article class="c" style="--dc:${d.c}"><div class="ch"><b>${esc(d.name)}</b><span>${d.nights} noches</span></div>
+  <div class="cb"><h3>${esc(h.h)}</h3>
+   <div class="meta"><span class="tag r">${h.r.toFixed(1).replace('.',',')}</span><span class="tag">${esc(h.zone)}</span><span class="tag">${h.bk?'Con desayuno':'Ver régimen'}</span></div>
+   <div class="price"><strong>${h.approx?'≈ ':''}US$${h.p}</strong><span>por persona · ${h.approx?'≈ ':''}US$${fmt(h.p*3)} las 3</span></div>
+   <div class="ars"><span style="white-space:nowrap"><b>${h.ars?'':'≈&nbsp;'}AR$${fmt(arsOf(h))}</b> por persona</span> · <span style="white-space:nowrap">${h.ars?'':'≈&nbsp;'}AR$${fmt(arsOf(h)*3)} las 3</span>${h.ars?' <em>(precio en pesos de la web)</em>':''}</div>
+   <span class="sm">✈ ${esc(d.fl)}</span>
+   <div class="votes" aria-label="Votos">${store.names.map((n,i)=>`<button type="button" class="btn vote" data-v="${h.k}" data-i="${i}" aria-pressed="${v.includes(i)}">${av(i)}${esc(n)}${v.includes(i)?' ✓':''}</button>`).join('')}</div>
+  </div>
+  <div class="cf"><a class="btn go" href="${url(h)}" target="_blank" rel="noopener">Ver en Despegar</a><button type="button" class="btn fav" data-f="${h.k}" aria-pressed="${!!store.fav[h.k]}" aria-label="Favorita">${store.fav[h.k]?'♥':'♡'}</button></div></article>`;
+}
+function render(){
+  $('fpv').textContent=st.p;$('fpa').textContent=fmt(Math.round(st.p*rate()));
+  let l=H.filter(h=>(!st.d||h.id===st.d)&&h.p<=st.p&&h.r>=st.r&&(!st.b||h.bk)&&(!st.f||store.fav[h.k]));
+  l.sort(st.o==='p'?(a,b)=>a.p-b.p:st.o==='r'?(a,b)=>b.r-a.r||a.p-b.p:(a,b)=>(a.p/a.r)-(b.p/b.r));
+  $('count').textContent=`${l.length} de ${H.length} opciones`+(st.d?` en ${dById[st.d].name}`:'');
+  $('grid').innerHTML=l.length?l.map(card).join(''):'<div class="empty">No hay opciones con estos filtros. Probá subir el presupuesto o tocar "Limpiar".</div>';
+  document.querySelectorAll('[data-cap]').forEach(t=>t.textContent=store.names[+t.dataset.cap]);
+  drawBars();renderShort();
+}
+function renderShort(){
+  const f=H.filter(h=>store.fav[h.k]||(store.votes[h.k]||[]).length).sort((a,b)=>(store.votes[b.k]||[]).length-(store.votes[a.k]||[]).length||a.p-b.p);
+  $('shortlist').innerHTML=f.length?`<table class="stack"><thead><tr><th>Opción</th><th>Destino</th><th>Por persona (US$)</th><th>Por persona (AR$)</th><th>Votos</th></tr></thead><tbody>${f.map(h=>`<tr><td><a href="${url(h)}" target="_blank" rel="noopener" style="color:inherit;font-weight:700">${esc(h.h)}</a></td><td>${esc(dById[h.id].name)}</td><td class="num">${h.approx?'≈ ':''}US$${h.p}</td><td class="num">${h.ars?'':'≈ '}AR$${fmt(arsOf(h))}</td><td>${(store.votes[h.k]||[]).map(i=>esc(store.names[i])).join(', ')||'—'}</td></tr>`).join('')}</tbody></table>`:'<div class="empty" style="background:#fff;color:#7a3a4a;border-color:#ffd0db">Todavía no hay favoritas. Tocá ♡ o votá en las tarjetas.</div>';
+}
+$('names').innerHTML=store.names.map((n,i)=>`<label class="nm">${av(i)}<input type="text" data-n="${i}" value="${esc(n)}" maxlength="18" aria-label="Nombre ${i+1}"></label>`).join('');
+$('dest').innerHTML=D.map(d=>`<article class="d" style="--dc:${d.c}"><header>${esc(d.name)}</header><div><p>${esc(d.txt)}</p><p><b>Vuelo:</b> ${esc(d.fl)}</p><p><b>Traslado:</b> ${esc(d.trf)}</p><p><a href="${durl(d,false)}" target="_blank" rel="noopener">Ver todas en Despegar</a> · <a href="${durl(d,true)}" target="_blank" rel="noopener">solo con desayuno</a></p></div></article>`).join('');
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.bar');if(b){st.d=st.d===b.dataset.d?'':b.dataset.d;$('fd').value=st.d;render();$('grid').scrollIntoView({behavior:'smooth',block:'start'});return}
+  const f=e.target.closest('[data-f]');if(f){const k=f.dataset.f;store.fav[k]=!store.fav[k];if(!store.fav[k])delete store.fav[k];save();render();return}
+  const v=e.target.closest('[data-v]');if(v){const k=v.dataset.v,i=+v.dataset.i,a=store.votes[k]||[];store.votes[k]=a.includes(i)?a.filter(x=>x!==i):[...a,i];save();render();return}
+});
+$('fd').addEventListener('change',e=>{st.d=e.target.value;render()});
+$('fp').addEventListener('input',e=>{st.p=+e.target.value;render()});
+$('fr').addEventListener('change',e=>{st.r=+e.target.value;render()});
+$('fx').value=rate();
+$('fx').addEventListener('change',e=>{const v=+e.target.value;if(v>=500&&v<=5000){store.rate=v;save();render()}else{e.target.value=rate()}});
+$('fo').addEventListener('change',e=>{st.o=e.target.value;render()});
+$('fb').addEventListener('change',e=>{st.b=e.target.checked;render()});
+$('ff').addEventListener('change',e=>{st.f=e.target.checked;render()});
+$('reset').addEventListener('click',()=>{Object.assign(st,{d:'',p:850,r:0,o:'p',b:false,f:false});$('fd').value='';$('fp').value=850;$('fr').value='0';$('fo').value='p';$('fb').checked=false;$('ff').checked=false;render()});
+$('names').addEventListener('input',e=>{const i=e.target.dataset.n;if(i!==undefined){store.names[+i]=e.target.value||('Amiga '+(+i+1));save();render()}});
+$('copy').addEventListener('click',async()=>{
+  const f=H.filter(h=>store.fav[h.k]||(store.votes[h.k]||[]).length);
+  const txt='🌴 Trío Tropical · Brasil 29/3 al 5/4 — nuestras favoritas:\n'+(f.length?f.map(h=>`• ${dById[h.id].name} – ${h.h} (${h.r}) – ${h.approx?'≈':''}US$${h.p} / ${h.ars?'':'≈'}AR$${fmt(arsOf(h))} p/p – votos: ${(store.votes[h.k]||[]).map(i=>store.names[i]).join(', ')||'-'}\n  ${url(h)}`).join('\n'):'(todavía ninguna)');
+  try{await navigator.clipboard.writeText(txt);$('copied').textContent='¡Copiado! Pegalo en el grupo.'}catch(err){$('copied').textContent='No se pudo copiar automáticamente en este navegador.'}
+});
+render();
+}
+</script>
+</body>
+</html>
