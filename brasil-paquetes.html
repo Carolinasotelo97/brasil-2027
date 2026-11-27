@@ -107,6 +107,37 @@ td.num{text-align:right;white-space:nowrap;font-weight:800}
 .links li{margin:6px 0}
 footer{font-size:14px;color:var(--mut)}
 .short .btn.go{flex:none}
+
+/* calendario de fechas */
+.calband{background:var(--bg)}
+.lead{max-width:70ch;color:var(--mut);margin:0 0 16px}
+.best{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 18px}
+.best div{background:var(--sea);color:#fff;border-radius:16px;padding:12px 16px;flex:1 1 220px}
+.best small{display:block;color:#e7cdf2;font-size:13px}
+.best b{font-family:Unbounded,sans-serif;font-size:20px;white-space:nowrap}
+.calwrap{overflow-x:auto;border-radius:18px;border:2px solid var(--line);background:var(--card)}
+.cal{border-collapse:separate;border-spacing:0;width:100%;min-width:860px;background:none;color:var(--ink)}
+.cal th,.cal td{padding:6px;border:0;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+.cal thead th{background:var(--soft);font-size:13px;line-height:1.3;padding:10px 6px}
+.cal thead th b{display:block;font-size:15px;color:var(--ink)}
+.cal thead th.bd{background:var(--sun)}
+.cal th.dn{text-align:left;padding-left:14px;white-space:nowrap;font-family:Unbounded,sans-serif;font-size:14px;position:sticky;left:0;background:var(--card);z-index:1}
+.cal th.dn i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;background:var(--dc);vertical-align:middle}
+.cell{width:100%;min-height:58px;border-radius:12px;border:2px solid transparent;font:inherit;cursor:pointer;color:#2a0d3d;display:grid;place-content:center;gap:1px;padding:4px}
+.cell b{font-size:16px;white-space:nowrap}.cell small{font-size:12px;white-space:nowrap;opacity:.8}
+.cell em{font-style:normal;font-size:11px;font-weight:800;background:#2a0d3d;color:#ffd84d;border-radius:999px;padding:0 6px;justify-self:center}
+.cell[aria-pressed=true]{border-color:#2a0d3d;box-shadow:0 0 0 3px var(--hot)}
+.cell .w{font-size:11px;color:#8a3b00;font-weight:700}
+.det{margin-top:16px;border-radius:18px;background:var(--soft);border:2px solid var(--line);padding:16px 18px;display:grid;gap:8px}
+.det h3{margin:0;font-family:Unbounded,sans-serif;font-size:18px}
+.legs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.leg{background:var(--card);border-radius:12px;padding:10px 12px}
+.leg small{display:block;color:var(--mut);font-size:13px}
+.leg b{font-size:17px;white-space:nowrap}
+.warn{display:flex;flex-wrap:wrap;gap:6px}
+.warn span{background:#fff0d6;color:#7a3d00;border-radius:8px;padding:2px 8px;font-size:13px;font-weight:700}
+.warn span.ok{background:#dcf7e8;color:#0b5b34}
+.callegend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut);margin-top:10px}
 @media(max-width:860px){.hero .wrap,.sunband .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.bar{grid-template-columns:7.2em minmax(0,1fr) 6.6em}.bar .n small{display:none}input[type=range]{width:100%}.filters label{flex:1 1 140px}.nm{flex:1 1 100%}.pass div{flex:1 1 45%;border-bottom:2px dashed #d9e7e9}.nm input{flex:1;width:auto}
 table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid #f6d6de}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:calc(8em + 12px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:#8a7194}.stack td:empty{display:none}}
@@ -194,7 +225,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     <div>
       <p class="brand" style="margin-top:0">Trío Tropical</p>
       <h1>Brasil para el cumple: 7 playas desde US$355 por persona</h1>
-      <p>Paquetes con vuelo y alojamiento desde Buenos Aires, del lunes 29 de marzo al lunes 5 de abril de 2027: 7 noches justo después de Pascua, con el cumple el jueves 1 de abril.</p>
+      <p>Paquetes con vuelo y alojamiento desde Buenos Aires, del lunes 29 de marzo al lunes 5 de abril de 2027: 7 noches justo después de Pascua, con el cumple el jueves 1 de abril. <a href="#fechas" style="color:#ffd84d;font-weight:800">Ver las 7 combinaciones de fechas posibles ↓</a></p>
       <div class="pass" aria-label="Datos del viaje">
         <div><small>Salida</small><b>BUE ✈ BRA</b></div>
         <div><small>Fechas</small><b>29/3 – 5/4</b></div>
@@ -261,6 +292,15 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     <p class="note">Debajo de cada precio, el equivalente aproximado en pesos. Precios consultados en Despegar el 27/11/2026. Cambian todos los días.</p>
   </div>
   <div class="bars" id="bars"></div>
+</div></section>
+
+<section class="band calband" id="fechas"><div class="wrap">
+  <h2>Todas las fechas con el cumple adentro</h2>
+  <p class="lead">Las 7 combinaciones de 7 noches en las que están allá el jueves 1 de abril: desde salir el viernes 26/3 hasta salir el mismo 1/4. Es el paquete más barato con puntaje 8 o más en cada fecha y destino. Tocá cualquier casillero para ver hotel, horarios de vuelo y el link.</p>
+  <div class="best" id="calbest"></div>
+  <div class="calwrap"><table class="cal" id="cal"></table></div>
+  <div class="callegend"><span><em style="font-style:normal;font-weight:800;background:#2a0d3d;color:#ffd84d;border-radius:999px;padding:0 6px">mejor</em> la fecha más barata de cada destino</span><span>Más claro = más barato · más oscuro = más caro</span><span>⚠ vuelos con detalle a revisar (madrugada, escala o 6 noches)</span></div>
+  <div class="det" id="caldet" aria-live="polite"></div>
 </div></section>
 
 <main>
@@ -402,7 +442,7 @@ function render(){
   $('count').textContent=`${l.length} de ${H.length} opciones`+(st.d?` en ${dById[st.d].name}`:'');
   $('grid').innerHTML=l.length?l.map(card).join(''):'<div class="empty">No hay opciones con estos filtros. Probá subir el presupuesto o tocar "Limpiar".</div>';
   document.querySelectorAll('[data-cap]').forEach(t=>t.textContent=store.names[+t.dataset.cap]);
-  drawBars();renderShort();
+  drawBars();renderShort();drawCal();
 }
 function renderShort(){
   const f=H.filter(h=>store.fav[h.k]||(store.votes[h.k]||[]).length).sort((a,b)=>(store.votes[b.k]||[]).length-(store.votes[a.k]||[]).length||a.p-b.p);
@@ -411,6 +451,43 @@ function renderShort(){
 $('names').innerHTML=store.names.map((n,i)=>`<label class="nm">${av(i)}<input type="text" data-n="${i}" value="${esc(n)}" maxlength="18" aria-label="Nombre ${i+1}"></label>`).join('');
 $('dest').innerHTML=D.map(d=>`<article class="d" style="--dc:${d.c}"><header>${esc(d.name)}</header><div><p>${esc(d.txt)}</p><p><b>Vuelo:</b> ${esc(d.fl)}</p><p><b>Traslado:</b> ${esc(d.trf)}</p><p><a href="${durl(d,false)}" target="_blank" rel="noopener">Ver todas en Despegar</a> · <a href="${durl(d,true)}" target="_blank" rel="noopener">solo con desayuno</a></p></div></article>`).join('');
 
+
+const CAL=[["fln", 0, "U", 357, "Pousada Asa Delta Jurerê", 9.3, "EZE 05:29 Directo FLN 07:30 FLN 08:36 Directo AEP 10:47", 7], ["fln", 1, "U", 367, "Pousada Asa Delta Jurerê", 9.3, "EZE 05:30 Directo FLN 07:30 FLN 18:05 Directo AEP 20:20", 7], ["fln", 2, "U", 370, "Pousada Asa Delta Jurerê", 9.3, "EZE 05:30 Directo FLN 07:30 FLN 17:15 Directo AEP 19:30", 7], ["fln", 3, "U", 355, "Pousada Asa Delta Jurerê", 9.3, "EZE 05:30 Directo FLN 07:30 FLN 17:15 Directo AEP 19:30", 7], ["fln", 4, "U", 341, "Saint Germain - Lagoa da Conceição", 9.5, "EZE 05:29 Directo FLN 07:30 FLN 08:36 Directo AEP 10:53", 7], ["fln", 5, "U", 341, "Saint Germain - Lagoa da Conceição", 9.5, "EZE 05:29 Directo FLN 07:30 FLN 08:36 Directo AEP 10:47", 7], ["fln", 6, "U", 364, "Saint Germain - Lagoa da Conceição", 9.5, "AEP 20:30 Directo FLN 22:30 FLN 17:15 Directo AEP 19:30", 7], ["mcz", 0, "A", 1489463, "Piso junto al mar | Vista al mar", 8.5, "EZE 17:00 1 escala MCZ 01:25 +1 MCZ 06:05 1 escala AEP 14:00", 7], ["mcz", 1, "A", 956361, "Piso junto al mar | Vista al mar", 8.5, "AEP 19:00 Directo MCZ 23:35 MCZ 18:20 1 escala AEP 02:00 +1", 7], ["mcz", 2, "A", 1083483, "Piso junto al mar | Vista al mar", 8.5, "EZE 05:30 Directo MCZ 11:00 MCZ 12:10 Directo EZE 17:34", 7], ["mcz", 3, "A", 934550, "Piso junto al mar | Vista al mar", 8.5, "EZE 05:30 Directo MCZ 11:00 MCZ 12:10 Directo EZE 17:34", 7], ["mcz", 4, "A", 1098750, "Vacanze - Gales da Pajuçara", 8.6, "AEP 12:55 1 escala MCZ 23:00 MCZ 04:05 1 escala AEP 12:00", 7], ["mcz", 5, "A", 961179, "Vacanze - Gales da Pajuçara", 8.6, "EZE 05:30 Directo MCZ 11:00 MCZ 12:10 Directo EZE 17:34", 7], ["mcz", 6, "A", 901183, "Vacanze - Gales da Pajuçara", 8.6, "EZE 05:30 Directo MCZ 11:00 MCZ 12:10 Directo EZE 17:34", 7], ["pdg", 0, "A", 1136951, "Waikiki Garden - Centro de Porto", 9.6, "AEP 05:05 1 escala REC 12:15 REC 02:55 1 escala AEP 12:40", 7], ["pdg", 1, "A", 964708, "Hotel Aconchego Porto de Galinhas", 0.0, "EZE Directo REC · vuelta REC 1 escala AEP (horarios en Despegar)", 7], ["pdg", 2, "A", 784894, "Pousada Porto Amazonia", 8.6, "EZE 02:25 Directo REC 07:10 REC 18:10 1 escala AEP 02:00 +1", 7], ["pdg", 3, "A", 797741, "Flat em Maracaípe", 8.3, "AEP 21:45 1 escala REC 10:15 +1 REC 04:00 1 escala AEP 12:00", 6], ["pdg", 4, "A", 949852, "Flat em Maracaípe", 8.3, "EZE 05:53 Directo REC 10:55 REC 10:30 1 escala AEP 20:00", 7], ["pdg", 5, "A", 1011592, "Flat em Maracaípe", 8.3, "EZE 05:53 Directo REC 10:55 REC 11:05 Directo AEP 16:40", 7], ["pdg", 6, "A", 842035, "Flat em Maracaípe", 8.3, "AEP 18:10 1 escala REC 01:45 +1 REC 18:10 1 escala AEP 02:00 +1", 7], ["pip", 0, "U", 686, "Oceana Suites Villas de Tibau", 9.6, "AEP 04:15 Directo NAT 09:35 NAT 05:00 1 escala AEP 14:00", 7], ["pip", 1, "U", 583, "Flat Pipa Oceano", 8.2, "EZE 23:35 Directo NAT 04:50 +1 NAT 10:45 Directo AEP 16:30", 6], ["pip", 2, "U", 689, "Oceana Suites Villas de Tibau", 9.6, "AEP 04:15 Directo NAT 09:35 NAT 10:45 Directo AEP 16:30", 7], ["pip", 3, "U", 579, "Flat Pipa Oceano", 8.2, "AEP 04:15 Directo NAT 09:35 NAT 10:45 Directo AEP 16:30", 7], ["pip", 4, "U", 520, "Qavi - Apartamento en el Centro de Pipa", 8.9, "EZE 04:15 Directo NAT 09:35 NAT 10:45 Directo AEP 16:30", 7], ["pip", 5, "U", 521, "Qavi - Apartamento en el Centro de Pipa", 8.9, "AEP 04:15 Directo NAT 09:35 NAT 10:45 Directo AEP 16:30", 7], ["pip", 6, "U", 586, "Flat Pipa Oceano", 8.2, "EZE 04:15 Directo NAT 09:35 NAT 10:45 Directo AEP 16:30", 7], ["bzc", 0, "A", 739038, "Pousada Encanto Torrely", 9.1, "AEP 15:57 Directo GIG 18:55 GIG 05:10 Directo AEP 08:35", 7], ["bzc", 1, "A", 697198, "Pousada Encanto Torrely", 9.1, "AEP 09:40 Directo GIG 12:30 GIG 05:10 Directo AEP 08:35", 7], ["bzc", 2, "A", 712301, "Pousada Encanto Torrely", 9.1, "EZE 07:21 Directo GIG 10:25 GIG 05:10 Directo AEP 08:35", 7], ["bzc", 3, "A", 706599, "Pousada Encanto Torrely", 9.1, "AEP 15:57 Directo GIG 18:55 GIG 17:35 Directo AEP 21:00", 7], ["bzc", 4, "A", 587252, "Pousada Encanto Torrely", 9.1, "AEP 23:00 Directo GIG 01:50 +1 GIG 17:35 Directo AEP 21:00", 7], ["bzc", 5, "A", 610093, "Pousada Encanto Torrely", 9.1, "AEP 23:00 Directo GIG 01:50 +1 GIG 08:05 Directo AEP 11:30", 7], ["bzc", 6, "A", 631655, "Pousada Encanto Torrely", 9.1, "AEP 09:40 Directo GIG 12:25 GIG 05:10 Directo AEP 08:35", 7], ["arr", 0, "A", 824382, "Pousada Recanto Verdes Mares", 8.5, "AEP 15:57 Directo GIG 18:55 GIG 09:15 Directo AEP 12:40", 7], ["arr", 1, "A", 806438, "Pousada Recanto Verdes Mares", 8.5, "AEP 09:40 Directo GIG 12:30 GIG 05:10 Directo AEP 08:35", 7], ["arr", 2, "A", 805893, "Pousada Mirante da Prainha", 8.7, "EZE 07:21 Directo GIG 10:25 GIG 05:10 Directo AEP 08:35", 7], ["arr", 3, "A", 807248, "Pousada Mirante da Prainha", 8.7, "AEP 15:57 Directo GIG 18:55 GIG 17:35 Directo AEP 21:00", 7], ["arr", 4, "A", 694407, "Golden Lake Residence Apart Hotel", 8.8, "AEP 23:00 Directo GIG 01:50 +1 GIG 05:10 Directo AEP 08:35", 7], ["arr", 5, "A", 724858, "Pousada Mirante da Prainha", 8.7, "AEP 23:00 Directo GIG 01:50 +1 GIG 08:05 Directo AEP 11:30", 7], ["arr", 6, "A", 752237, "Pousada Mirante da Prainha", 8.7, "AEP 09:40 Directo GIG 12:25 GIG 05:10 Directo AEP 08:35", 7], ["rio", 0, "A", 907113, "Jo&Joe Rio de Janeiro Largo do Boticário", 9.2, "AEP 15:57 Directo GIG 18:55 GIG 09:15 Directo AEP 12:40", 7], ["rio", 1, "A", 717943, "Maracanã Hostel Sport Bar", 8.9, "AEP 09:40 Directo GIG 12:30 GIG 05:10 Directo AEP 08:35", 7], ["rio", 2, "A", 777960, "Maroca Rio", 8.6, "EZE 07:21 Directo GIG 10:25 GIG 05:10 Directo AEP 08:35", 7], ["rio", 3, "A", 777549, "Maroca Rio", 8.6, "AEP 15:57 Directo GIG 18:55 GIG 09:15 Directo AEP 12:40", 7], ["rio", 4, "A", 663826, "Maroca Rio", 8.6, "AEP 23:00 Directo GIG 01:50 +1 GIG 05:10 Directo AEP 08:35", 7], ["rio", 5, "A", 692633, "Maroca Rio", 8.6, "AEP 23:00 Directo GIG 01:50 +1 GIG 08:05 Directo AEP 11:30", 7], ["rio", 6, "A", 718422, "Maroca Rio", 8.6, "AEP 09:40 Directo GIG 12:25 GIG 05:10 Directo AEP 08:35", 7]];
+const DAYS=[0,1,2,3,4,5,6].map(i=>{const a=new Date(2027,2,26+i),b=new Date(2027,2,33+i);return{a,b}});
+const wd=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+const fd=d=>`${wd[d.getDay()]} ${d.getDate()}/${d.getMonth()+1}`;
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const HOL=['2027-03-26','2027-04-02'];
+const offDays=i=>{let n=0;for(let d=new Date(DAYS[i].a);d<=DAYS[i].b;d.setDate(d.getDate()+1)){const w=d.getDay();if(w>0&&w<6&&!HOL.includes(iso(d)))n++}return n};
+const PATH={fln:'CIT_982/CIT_2261/{a}/{b}/CIT_2261/{a}/{b}/3',mcz:'BUE/MCZ/{a}/{b}/MCZ/{a}/{b}/3',pdg:'BUE/REC/{a}/{b}/PG1/{a}/{b}/3',pip:'CIT_982/CIT_4971/{a}/{b}/CIT_5875/{a}/{b}/3',bzc:'BUE/RIO/{a}/{b}/BZC/{a}/{b}/3',arr:'BUE/RIO/{a}/{b}/AC1/{a}/{b}/3',rio:'BUE/RIO/{a}/{b}/RIO/{a}/{b}/3'};
+const curl=(d,i,h)=>S+PATH[d].replace(/\{a\}/g,iso(DAYS[i].a)).replace(/\{b\}/g,iso(DAYS[i].b))+'?from=PSB&nw=true&currency=USD&sorting=total_price_ascending'+(h?'&hotel_name='+encodeURIComponent(h):'');
+const cv=c=>c[2]==='U'?{usd:c[3],ars:Math.round(c[3]*rate()),orig:'U'}:{usd:Math.round(c[3]/rate()),ars:c[3],orig:'A'};
+const legs=f=>{const m=f.match(/^(\w{3}) (\d\d:\d\d) (Directo|\d escala) (\w{3}) (\d\d:\d\d)( \+1)? (\w{3}) (\d\d:\d\d) (Directo|\d escala) (\w{3}) (\d\d:\d\d)( \+1)?$/);return m?{o:[m[1],m[2],m[3],m[4],m[5],!!m[6]],v:[m[7],m[8],m[9],m[10],m[11],!!m[12]]}:null};
+const warns=c=>{const L=legs(c[6]),w=[];if(c[7]<7)w.push('6 noches (llegan de madrugada)');if(L){const ia=parseInt(L.o[4]),vd=parseInt(L.v[1]);if(L.o[5]||ia>=21)w.push('Llegan de noche');if(vd<10)w.push(`Vuelta a las ${L.v[1]}: el último día no se aprovecha`);if(/escala/.test(L.o[2])||/escala/.test(L.v[2]))w.push('Con escala')}else w.push('Revisar horarios en Despegar');return w};
+let calSel=null;
+function drawCal(){
+  const rowsMin={};D.forEach(d=>{rowsMin[d.id]=Math.min(...CAL.filter(c=>c[0]===d.id).map(c=>cv(c).usd))});
+  const all=CAL.map(c=>cv(c).usd),lo=Math.min(...all),hi=Math.max(...all);
+  const head=`<thead><tr><th class="dn">Destino</th>${DAYS.map((x,i)=>`<th class="${i===6?'bd':''}"><b>${fd(x.a)} → ${fd(x.b)}</b>${offDays(i)} días hábiles</th>`).join('')}</tr></thead>`;
+  const body=D.map(d=>`<tr style="--dc:${d.c}"><th class="dn"><i></i>${esc(d.name)}</th>${DAYS.map((x,i)=>{const c=CAL.find(z=>z[0]===d.id&&z[1]===i);if(!c)return '<td>—</td>';const v=cv(c),t=(v.usd-lo)/(hi-lo||1),bg=`color-mix(in srgb, ${d.c} ${Math.round(18+t*62)}%, #fff)`,k=d.id+i,isB=v.usd===rowsMin[d.id],w=warns(c);return `<td><button type="button" class="cell" data-c="${k}" aria-pressed="${calSel===k}" style="background:${bg};${t>.55?'color:#fff':''}">${isB?'<em>mejor</em>':''}<b>US$${v.usd}</b><small>${v.orig==='A'?'':'≈ '}AR$${fmt(v.ars)}</small>${w.length?`<span class="w" style="${t>.55?'color:#fff3c4':''}">⚠</span>`:''}</button></td>`}).join('')}</tr>`).join('');
+  $('cal').innerHTML=head+'<tbody>'+body+'</tbody>';
+  const srt=[...CAL].sort((a,b)=>cv(a).usd-cv(b).usd);
+  const ok=srt.filter(c=>!warns(c).some(x=>/Vuelta a las|escala|6 noches/.test(x)));
+  const top=(c,lab)=>{const v=cv(c);return `<div><small>${lab}</small><b>US$${v.usd}</b> · ${esc(dById[c[0]].name)}<br><span style="font-size:14px">${fd(DAYS[c[1]].a)} → ${fd(DAYS[c[1]].b)} · ${v.orig==='A'?'':'≈ '}AR$${fmt(v.ars)}</span></div>`};
+  $('calbest').innerHTML=top(srt[0],'La más barata de todas')+(ok[0]&&ok[0]!==srt[0]?top(ok[0],'La más barata sin vuelos incómodos'):'')+top(srt.filter(c=>c[1]===6)[0],'Saliendo el mismo 1/4');
+  drawDet();
+}
+function drawDet(){
+  if(!calSel){$('caldet').innerHTML='<p style="margin:0;color:var(--mut)">Elegí un casillero de la tabla para ver el detalle.</p>';return}
+  const c=CAL.find(z=>z[0]+z[1]===calSel),d=dById[c[0]],v=cv(c),L=legs(c[6]),w=warns(c);
+  $('caldet').innerHTML=`<h3 style="color:${d.c}">${esc(d.name)} · ${fd(DAYS[c[1]].a)} → ${fd(DAYS[c[1]].b)}</h3>
+   <div><b>${esc(c[4])}</b>${c[5]?` · puntaje ${String(c[5]).replace('.',',')}`:''} · ${c[7]} noches</div>
+   <div class="price"><strong style="color:${d.c}">US$${v.usd}</strong><span>por persona · ${v.orig==='A'?'':'≈ '}AR$${fmt(v.ars)} · ${v.orig==='A'?'≈ ':''}US$${fmt(v.usd*3)} las 3</span></div>
+   ${L?`<div class="legs"><div class="leg"><small>Ida · ${esc(L.o[2])}</small><b>${L.o[0]} ${L.o[1]} → ${L.o[3]} ${L.o[4]}${L.o[5]?' (+1)':''}</b></div><div class="leg"><small>Vuelta · ${esc(L.v[2])}</small><b>${L.v[0]} ${L.v[1]} → ${L.v[3]} ${L.v[4]}${L.v[5]?' (+1)':''}</b></div></div>`:`<div class="sm">${esc(c[6])}</div>`}
+   <div class="warn">${w.length?w.map(x=>`<span>⚠ ${esc(x)}</span>`).join(''):'<span class="ok">Vuelos en buen horario</span>'}</div>
+   <div class="cf" style="padding:0"><a class="btn go" href="${curl(c[0],c[1],c[5]?c[4]:'')}" target="_blank" rel="noopener">Ver este hotel en Despegar</a><a class="btn" href="${curl(c[0],c[1])}" target="_blank" rel="noopener">Todas las opciones de esa fecha</a></div>`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){calSel=calSel===b.dataset.c?null:b.dataset.c;drawCal()}});
 document.addEventListener('click',e=>{
   const b=e.target.closest('.bar');if(b){st.d=st.d===b.dataset.d?'':b.dataset.d;$('fd').value=st.d;render();$('grid').scrollIntoView({behavior:'smooth',block:'start'});return}
   const f=e.target.closest('[data-f]');if(f){const k=f.dataset.f;store.fav[k]=!store.fav[k];if(!store.fav[k])delete store.fav[k];save();render();return}
