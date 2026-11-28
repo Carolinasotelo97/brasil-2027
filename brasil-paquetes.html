@@ -138,6 +138,28 @@ footer{font-size:14px;color:var(--mut)}
 .warn span{background:#fff0d6;color:#7a3d00;border-radius:8px;padding:2px 8px;font-size:13px;font-weight:700}
 .warn span.ok{background:#dcf7e8;color:#0b5b34}
 .callegend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut);margin-top:10px}
+
+.agencies{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.ag{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px 16px;display:grid;gap:6px;align-content:start}
+.ag h3{margin:0;font-size:17px}
+.ag .src{font-size:13px;color:var(--mut);font-weight:700}
+.ag p{margin:0;font-size:15px}
+.ag .tag{justify-self:start}
+.tag.no{background:#ffe2e2;color:#8a1020}.tag.yes{background:#dcf7e8;color:#0b5b34}.tag.mid{background:#fff0d6;color:#7a3d00}
+
+.otras{background:var(--soft)}
+.ogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.oc{background:var(--card);border-radius:16px;border:2px solid var(--line);padding:14px 16px;display:grid;gap:6px;align-content:start}
+.oc .t{font-family:Unbounded,sans-serif;font-weight:700;font-size:16px;color:var(--dc)}
+.oc .pr{font-family:Unbounded,sans-serif;font-weight:800;font-size:24px;white-space:nowrap}
+.oc a{color:inherit;font-weight:800}
+.base{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:1px 8px;background:var(--sun);color:#2a0d3d;justify-self:start}
+.base.d{background:#ffe1ea;color:#7a1238}
+.ag{width:100%;border-collapse:collapse;background:var(--card);color:var(--ink);border-radius:16px;overflow:hidden;margin-top:8px}
+.ag th,.ag td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.ag th{background:var(--soft);font-size:14px}
+.tip{background:var(--sea);color:#fff;border-radius:16px;padding:14px 18px;margin:18px 0}
+.tip a{color:#ffd84d;font-weight:800}
 @media(max-width:860px){.hero .wrap,.sunband .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.bar{grid-template-columns:7.2em minmax(0,1fr) 6.6em}.bar .n small{display:none}input[type=range]{width:100%}.filters label{flex:1 1 140px}.nm{flex:1 1 100%}.pass div{flex:1 1 45%;border-bottom:2px dashed #d9e7e9}.nm input{flex:1;width:auto}
 table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid #f6d6de}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:calc(8em + 12px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:#8a7194}.stack td:empty{display:none}}
@@ -224,8 +246,8 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   <div class="wrap">
     <div>
       <p class="brand" style="margin-top:0">Trío Tropical</p>
-      <h1>Brasil para el cumple: 7 playas desde US$355 por persona</h1>
-      <p>Paquetes con vuelo y alojamiento desde Buenos Aires, del lunes 29 de marzo al lunes 5 de abril de 2027: 7 noches justo después de Pascua, con el cumple el jueves 1 de abril. <a href="#fechas" style="color:#ffd84d;font-weight:800">Ver las 7 combinaciones de fechas posibles ↓</a></p>
+      <h1>Brasil para el cumple: 7 playas desde US$364 por persona</h1>
+      <p>Paquetes con vuelo y alojamiento desde Buenos Aires, del lunes 29 de marzo al lunes 5 de abril de 2027: 7 noches justo después de Pascua, con el cumple el jueves 1 de abril. <a href="#fechas" style="color:#ffd84d;font-weight:800">Ver las 7 combinaciones de fechas ↓</a> · <a href="#otras" style="color:#ffd84d;font-weight:800">Ofertas en otros lugares ↓</a></p>
       <div class="pass" aria-label="Datos del viaje">
         <div><small>Salida</small><b>BUE ✈ BRA</b></div>
         <div><small>Fechas</small><b>29/3 – 5/4</b></div>
@@ -288,7 +310,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   <div>
     <h2>¿Cuánto sale cada playa?</h2>
     <p>El paquete más barato de cada destino, por persona, con vuelo y 7 noches. Tocá una barra para ver solo las opciones de ese destino.</p>
-    <p class="note">Debajo de cada precio, el equivalente aproximado en pesos. Precios consultados en Despegar el 27/11/2026. Cambian todos los días.</p>
+    <p class="note">Debajo de cada precio, el equivalente aproximado en pesos. Precios actualizados en Despegar el 28/11/2026. Cambian todos los días.</p>
   </div>
   <div class="bars" id="bars"></div>
 </div></section>
@@ -332,6 +354,56 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   <div class="dest" id="dest"></div>
 </div></section>
 
+
+<section class="band" id="agencias" style="background:var(--soft)"><div class="wrap">
+  <h2>¿Y en otras agencias?</h2>
+  <p class="lead">Busqué en otras agencias argentinas conocidas (consultado el 28/11/2026). Para estas fechas exactas, Despegar sigue siendo lo más barato; Turismocity tiene paquetes armados de abril que pueden competir si hay una salida que incluya el 1/4. Las otras suelen incluir traslados, pero cuestan más y muchas salen antes de Semana Santa, así que no incluyen el 1/4.</p>
+  <div class="agencies">
+    <article class="ag"><span class="src">Siviajo · agencia con 4,9★ en Google</span><h3>Búzios 9 noches · 24/3 → 2/4</h3><span class="tag yes">Incluye el 1/4</span>
+      <p>JetSMART directo (AEP 04:15 → GIG 07:10, vuelta 11:55). Arambaré Búzios Hotel (7,6) con desayuno y traslados privados desde el aeropuerto de Río.</p>
+      <p><b>Desde US$949 por persona en base doble.</b> No muestra precio para 3. Se reserva hablando con un agente.</p>
+      <a class="btn" href="https://www.siviajo.com/es/idea/68659719/paquete-a-buzios-9-noches-semana-santa" target="_blank" rel="noopener">Ver paquete</a></article>
+    <article class="ag"><span class="src">Siviajo</span><h3>Maceió 7 noches · 24/3 → 31/3</h3><span class="tag no">No incluye el 1/4</span>
+      <p>JetSMART directo, Flix Hotel (9,7) en Jatiúca con desayuno y traslado compartido. Desde US$999 por persona en base doble.</p>
+      <a class="btn" href="https://www.siviajo.com/es/idea/68188917/paquete-a-maceio-7-noches-semana-santa" target="_blank" rel="noopener">Ver paquete</a></article>
+    <article class="ag"><span class="src">Siviajo</span><h3>Natal + Pipa 9 noches · 22/3 → 31/3</h3><span class="tag no">No incluye el 1/4</span>
+      <p>JetSMART directo, 4 noches en Natal y 5 en Pipa con desayuno. Desde US$999 por persona en base doble.</p>
+      <a class="btn" href="https://www.siviajo.com/es/idea/68686392/paquete-combinado-natal-y-pipa-9-noches-semana-santa-2027" target="_blank" rel="noopener">Ver paquete</a></article>
+    <article class="ag"><span class="src">deturista.com</span><h3>Semana Santa en Brasil · 8 días</h3><span class="tag no">Salen 20–22/3, no incluyen el 1/4</span>
+      <p>Incluyen vuelo, hotel con desayuno, traslados, asistencia e impuestos. Búzios desde US$1.180 y Natal desde US$1.296 por persona.</p>
+      <a class="btn" href="https://www.deturista.com/paquete/2296/semana_santa_2027_en_brasil.html" target="_blank" rel="noopener">Ver salidas</a></article>
+    <article class="ag"><span class="src">Atrápalo</span><h3>Paquetes armables (vuelo + hotel)</h3><span class="tag mid">Hay que buscar con las fechas</span>
+      <p>Precios "desde" para cualquier fecha: Búzios 7 noches $1.022.829, Pipa 7 noches $1.692.967, Arraial 7 noches $1.691.896. No dicen si son por persona.</p>
+      <a class="btn" href="https://www.atrapalo.com.ar/paquetes/viajes/brasil_d1651.html" target="_blank" rel="noopener">Buscar en Atrápalo</a></article>
+    <article class="ag"><span class="src">Promociones Aéreas · Black Friday</span><h3>Hasta 20% off con Santander</h3><span class="tag mid">Descuento, no paquete</span>
+      <p>Paquetes de Despegar con vuelos de Aerolíneas Argentinas pagados con tarjetas Santander: hasta 20% de descuento (tope US$300). Publicado el 23/11, sin fecha de fin informada: si alguna tiene Santander, conviene mirarlo ya.</p>
+      <a class="btn" href="https://promociones-aereas.com.ar/2026/11/black-friday-paquetes-a-brasil-con-descuento-aerolineas-argentinas-pa-p.html" target="_blank" rel="noopener">Ver promo</a></article>
+    <article class="ag"><span class="src">Turismocity Marketplace · leído el 28/11</span><h3>Paquetes armados con salida en abril 2027</h3><span class="tag mid">Fecha exacta a confirmar</span>
+      <p>Precio final por persona en habitación triple, con vuelo, hotel y asistencia: Florianópolis + Camboriú 7 noches US$369 · Florianópolis 7 noches US$406 · Camboriú 7 noches US$421 · Búzios 7 noches US$472 · Búzios + Arraial 7 noches US$477 · Río 7 noches US$548 · Natal 7 noches US$564 · Pipa 7 noches US$623 · Maceió 7 noches US$636 · Porto de Galinhas 7 noches US$642.</p>
+      <p>Dicen "saliendo en abril 2027" sin día fijo: hay que abrir cada uno para ver si hay salida que incluya el 1/4.</p>
+      <a class="btn" href="https://www.turismocity.com.ar/paquetes-turisticos-pais-BR-Brasil?months=3.2027|4.2027&amp;r=3" target="_blank" rel="noopener">Ver en Turismocity</a></article>
+    <article class="ag"><span class="src">Almundo · leído el 28/11</span><h3>Florianópolis · 29/3 → 5/4, 3 adultos</h3><span class="tag yes">Incluye el 1/4</span>
+      <p>Vuelo directo EZE 05:30 → 07:30, vuelta 08:36 → AEP 10:53. Ingleses Praia Hotel con desayuno.</p>
+      <p><b>AR$1.149.270 por persona</b> (AR$3.447.810 las tres, ≈ US$666 c/u). Para las mismas fechas sale bastante más caro que Despegar.</p>
+      <a class="btn" href="https://almundo.com.ar/packages/results?destination=1295096&amp;origin=1282466&amp;rooms=3&amp;startDate=2027-03-29&amp;endDate=2027-04-05&amp;exactDate=true&amp;multidestination=false&amp;brand=almundo&amp;currencyCode=ARS" target="_blank" rel="noopener">Ver en Almundo</a></article>
+  </div>
+</div></section>
+
+<section class="band otras" id="otras"><div class="wrap">
+  <h2>Ofertas en otros lugares</h2>
+  <p class="lead">Promos de Black Friday publicadas esta semana en Promociones Aéreas, un sitio que junta ofertas y te manda a la agencia donde se compran (casi siempre Despegar). Son precios "desde" por persona y no dicen la fecha exacta: hay que abrir la oferta y poner 3 personas del 29/3 al 5/4 para ver si se mantiene.</p>
+  <div class="ogrid"><article class="oc" style="--dc:#9b3dff"><span class="t">Búzios</span><span class="pr">desde US$328</span><span class="base">Tiene opción en base triple</span><span class="sm">JetSMART · base doble, triple o cuádruple. Publicado el 26/11.</span><a href="https://promociones-aereas.com.ar/2026/11/black-friday-paquetazos-a-buzios-desde-bs-as-por-persona-en-base-doble-triple-y-cuadruple-jetsmart-pa-p.html" target="_blank" rel="noopener">Ver la oferta →</a></article><article class="oc" style="--dc:#9b3dff"><span class="t">Búzios</span><span class="pr">desde US$289</span><span class="base d">Base doble (en triple puede variar)</span><span class="sm">Vuelos directos JetSMART + hotel con desayuno. Publicado el 27/11.</span><a href="https://promociones-aereas.com.ar/2026/11/black-friday-tremendos-paquetes-buzios-vuelos-directos-y-hotel-con-desayuno-desde-buenos-aires-jetsmart-pa-p.html" target="_blank" rel="noopener">Ver la oferta →</a></article><article class="oc" style="--dc:#00a9d6"><span class="t">Arraial do Cabo</span><span class="pr">desde US$350</span><span class="base">Tiene opción en base triple</span><span class="sm">JetSMART · base doble, triple o familiar. Publicado el 26/11.</span><a href="https://promociones-aereas.com.ar/2026/11/black-friday-bombita-para-irte-a-arraial-do-cabo-desde-bs-as-por-persona-en-base-doble-triple-o-familiar-jetsmart-pa-p.html" target="_blank" rel="noopener">Ver la oferta →</a></article><article class="oc" style="--dc:#00a9d6"><span class="t">Arraial do Cabo</span><span class="pr">desde US$412</span><span class="base">Tiene opción en base triple</span><span class="sm">Desde Aeroparque · LATAM / JetSMART. Publicado el 25/11.</span><a href="https://promociones-aereas.com.ar/2026/11/black-friday-paquetes-a-arraial-do-cabo-desde-aeroparque-por-persona-en-base-doble-triple-o-cuadruple-latam-jetsmart-pa-p.html" target="_blank" rel="noopener">Ver la oferta →</a></article><article class="oc" style="--dc:#2f6bff"><span class="t">Florianópolis</span><span class="pr">desde US$262</span><span class="base d">Base doble (en triple puede variar)</span><span class="sm">Vuelos directos JetSMART + alojamiento. Publicado el 26/11.</span><a href="https://promociones-aereas.com.ar/2026/11/black-friday-bomba-paquetes-a-florianopolis-vuelos-directos-y-alojamiento-desde-buenos-aires-jetsmart-pa-p.html" target="_blank" rel="noopener">Ver la oferta →</a></article><article class="oc" style="--dc:#ff8a00"><span class="t">Porto de Galinhas</span><span class="pr">desde US$435</span><span class="base">Tiene opción en base triple</span><span class="sm">JetSMART / GOL · base doble, triple o cuádruple. Publicado el 27/11.</span><a href="https://promociones-aereas.com.ar/2026/11/hay-excelentes-paquetes-a-porto-de-galinhas-desde-bs-as-por-persona-en-base-doble-triple-y-cuadruple-jetsmart-gol-pa-p.html" target="_blank" rel="noopener">Ver la oferta →</a></article><article class="oc" style="--dc:#ff3d7f"><span class="t">Praia da Pipa</span><span class="pr">desde US$611</span><span class="base">Tiene opción en base triple</span><span class="sm">Vuelo directo JetSMART · base doble, triple o cuádruple. Publicado el 27/11.</span><a href="https://promociones-aereas.com.ar/2026/11/black-friday-praia-da-pipa-con-vuelo-directo-desde-bs-as-por-persona-en-base-doble-triple-y-cuadruple-jetsmart-pa-p.html" target="_blank" rel="noopener">Ver la oferta →</a></article><article class="oc" style="--dc:#ff3d7f"><span class="t">Praia da Pipa</span><span class="pr">desde US$460</span><span class="base d">Base doble (en triple puede variar)</span><span class="sm">Vuelos directos JetSMART + alojamiento. Publicado el 25/11.</span><a href="https://promociones-aereas.com.ar/2026/11/black-friday-paquetes-a-praia-da-pipa-vuelos-directos-alojamiento-desde-buenos-aires-jetsmart-pa-p.html" target="_blank" rel="noopener">Ver la oferta →</a></article><article class="oc" style="--dc:#00a862"><span class="t">Maceió</span><span class="pr">desde US$505</span><span class="base">Tiene opción en base triple</span><span class="sm">JetSMART · base doble, triple o cuádruple. Publicado el 25/11.</span><a href="https://promociones-aereas.com.ar/2026/11/black-friday-una-semanita-en-maceio-desde-bs-as-por-persona-en-base-doble-triple-o-cuadruple-oh-yeah-jetsmart-pa-p.html" target="_blank" rel="noopener">Ver la oferta →</a></article><article class="oc" style="--dc:#e63946"><span class="t">Río de Janeiro</span><span class="pr">desde US$396</span><span class="base d">Base doble (en triple puede variar)</span><span class="sm">Aerolíneas Argentinas directo + hotel en Copacabana con desayuno. Publicado el 24/11.</span><a href="https://promociones-aereas.com.ar/2026/11/black-friday-paquetes-a-rio-de-janeiro-vuelos-directos-y-hotel-en-copacabana-con-desayuno-desde-bs-as-aerolineas-argentinas-pa-p-2.html" target="_blank" rel="noopener">Ver la oferta →</a></article></div>
+  <div class="tip"><b>Descuento a tener en cuenta:</b> por Cyber Monday hay hasta 20% off en paquetes a Brasil con vuelos de GOL pagando con tarjetas Santander (tope US$400 o AR$600.000), y entre las fechas que publicaron está la salida del 30/3 con vuelta el 6/4. <a href="https://promociones-aereas.com.ar/2026/11/cyber-monday-paquetes-a-brasil-con-de-descuento-gol-pa-p.html" target="_blank" rel="noopener">Ver la promo</a></div>
+  <h2 style="margin-top:26px">Agencias para comparar y cómo saber si son confiables</h2>
+  <div class="scroll"><table class="ag stack"><thead><tr><th>Agencia</th><th>Qué es</th><th>Datos para chequear</th><th>Link</th></tr></thead><tbody>
+   <tr><td><b>Despegar</b></td><td>La agencia online más grande de la región. Es donde están todos los precios de esta página.</td><td>Despegar.com.ar SA · CUIT 30-70130711-5 · Legajo EVT 10680</td><td><a href="https://www.despegar.com.ar/paquetes/" target="_blank" rel="noopener">despegar.com.ar</a></td></tr>
+   <tr><td><b>Almundo</b></td><td>Agencia con locales y web, del grupo brasileño CVC. Avantrip ya no existe aparte: se fusionó con Almundo.</td><td>Almundo.com SRL · CUIT 30-65951462-8</td><td><a href="https://almundo.com.ar/paquetes-turisticos/regiones/paquetes-turisticos-a-brasil" target="_blank" rel="noopener">almundo.com.ar</a></td></tr>
+   <tr><td><b>Atrápalo</b></td><td>Agencia online con paquetes "por tu cuenta" a Búzios, Arraial, Pipa, Maceió y Porto. Muestran precios "desde" sin aclarar base, hay que cotizar.</td><td>Ver legajo al pie de su web</td><td><a href="https://www.atrapalo.com.ar/paquetes/viajes/brasil_d1651.html" target="_blank" rel="noopener">atrapalo.com.ar</a></td></tr>
+   <tr><td><b>Turismocity</b></td><td>Comparador: busca en varias agencias a la vez. La compra la hacés con la agencia que elijas, así que chequeá esa.</td><td>Verificar la agencia vendedora</td><td><a href="https://www.turismocity.com.ar/paquetes" target="_blank" rel="noopener">turismocity.com.ar</a></td></tr>
+  </tbody></table></div>
+  <div class="tip">Antes de pagar en cualquier agencia que no conozcan, busquen su nombre o número de legajo en el registro de agencias habilitadas del Ministerio de Turismo (<a href="https://www.argentina.gob.ar/turismo" target="_blank" rel="noopener">argentina.gob.ar/turismo</a>). Desconfíen de precios muy por debajo del resto, de pagos por transferencia a cuentas personales y de agencias que solo existen en Instagram o WhatsApp.</div>
+</div></section>
+
 <section class="band links"><div class="wrap">
   <h2>Más links para seguir buscando</h2>
   <ul>
@@ -344,7 +416,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 </main>
 
 <footer class="band"><div class="wrap">
-  Precios por persona en habitación triple, tomados de Despegar el 27/11/2026 para salida el 29/03/2027 y regreso el 05/04/2027. En Florianópolis algunos valores son pagando con Transferencia DEBIN; con otros medios salen alrededor de un 4% más. En Arraial do Cabo y Río la web mostró pesos: el valor en dólares es aproximado (AR$1.589 = US$1, el tipo que usó Despegar para Búzios ese día). Los precios en pesos marcados con "≈" salen de multiplicar el precio en dólares por el tipo de cambio del filtro "Dólar" (de entrada, AR$1.589, el de Despegar ese día); si lo cambian, se recalculan todos. Los traslados del aeropuerto al hotel no están incluidos salvo que el paquete lo diga.
+  Precios por persona en habitación triple, actualizados en Despegar el 28/11/2026 para salida el 29/03/2027 y regreso el 05/04/2027. En Florianópolis algunos valores son pagando con Transferencia DEBIN; con otros medios salen alrededor de un 4% más. En Maceió, Porto de Galinhas, Búzios, Arraial do Cabo y Río la web mostró pesos: el valor en dólares es aproximado. La conversión usa el tipo de cambio del filtro "Dólar" (de entrada AR$1.725 = US$1, el que aplicó Despegar el 28/11 al pasar los mismos paquetes de pesos a dólares); si lo cambian, se recalculan todos. Los precios de las tarjetas son con el vuelo de referencia de cada destino y pueden variar según el hotel que elijan. Los traslados del aeropuerto al hotel no están incluidos salvo que el paquete lo diga.
 </div></footer>
 
 <script>
@@ -364,55 +436,88 @@ const D=[
   fl:'Directo a Natal · ida AEP 04:15 → 09:35 · vuelta 10:45 → AEP 16:30',nights:7,
   txt:'El pueblito con más onda: acantilados, delfines en la Baía dos Golfinhos y una calle principal llena de bares y restaurantes, ideal para festejar el cumple. Es muy turístico y se recorre caminando. Las pousadas mejor puntuadas están cerca del centro.',trf:'Aeropuerto de Natal a Pipa: 1 h 30 aprox.'},
  {id:'bzc',name:'Búzios',c:'#9b3dff',path:'BUE/RIO/2027-03-29/2027-04-05/BZC/2027-03-29/2027-04-05/3',
-  fl:'Directo a Río · ida EZE 06:32 → GIG 09:30 · vuelta 14:50 → AEP 18:10',nights:7,
+  fl:'Directo a Río · ida AEP 15:57 → GIG 18:55 · vuelta 05:10 → AEP 08:35',nights:7,
   txt:'Muchísimas playas cerca y la Rua das Pedras para salir de noche, con mucho turismo argentino. Es de los lugares más tranquilos de la zona de Río. Geribá y Ferradura son buenas zonas para alojarse.',trf:'Aeropuerto de Río a Búzios: 2 h 30 a 3 h (conviene un transfer compartido).'},
  {id:'arr',name:'Arraial do Cabo',c:'#00a9d6',path:'BUE/RIO/2027-03-29/2027-04-05/AC1/2027-03-29/2027-04-05/3',
-  fl:'Directo a Río · ida EZE 06:32 → GIG 09:30 · vuelta 14:50 → AEP 18:10',nights:7,
+  fl:'Directo a Río · ida AEP 15:57 → GIG 18:55 · vuelta 05:10 → AEP 08:35',nights:7,
   txt:'El agua más turquesa del sur de Brasil (Prainha, Praia do Forno, paseo en barco). Es más sencillo y de pueblo que Búzios, que queda a 40 min para ir un día. El agua es fría para ser Brasil.',trf:'Aeropuerto de Río a Arraial: 2 h 30 a 3 h.'},
  {id:'rio',name:'Río de Janeiro',c:'#e63946',path:'BUE/RIO/2027-03-29/2027-04-05/RIO/2027-03-29/2027-04-05/3',
-  fl:'Directo · ida EZE 06:32 → GIG 09:30 · vuelta 14:50 → AEP 18:10',nights:7,
+  fl:'Directo · ida AEP 15:57 → GIG 18:55 · vuelta 05:10 → AEP 08:35',nights:7,
   txt:'La que más cosas tiene para hacer (Cristo, Pan de Azúcar, Lapa de noche), pero también la que pide más cuidado: alojarse en Copacabana o Ipanema, moverse en Uber de noche y no andar con el celular a la vista en la playa.',trf:'Aeropuerto a Copacabana: 40 a 60 min.'}
 ];
 const B=s=>({id:s[0],h:s[1],r:s[2],zone:s[3],p:s[4],bk:s[5],ars:s[6]||0,approx:!!s[6]});
 const H=[
- ['fln','Pousada Asa Delta Jurerê',9.3,'Jurerê',355,0],['fln','Saint Germain - Lagoa da Conceição',9.5,'Lagoa da Conceição',370,0],
- ['fln','HANNA San Diego Hotel',9.0,'Florianópolis',385,1],['fln',"HANNA Marina's Palace Hotel",8.2,'Canasvieiras',424,1],
- ['fln','Caravaggio Praia Hotel',9.1,'Canasvieiras',432,1],['fln','Hotel e Pousada Favareto',9.1,'Ingleses',457,1],
- ['fln','Slaviero Hotel Ingleses',9.1,'Frente a la playa de Ingleses',543,1],
- ['mcz','Reymar Express',8.7,'Cerca del Parque Shopping',634,1],['mcz','Intercity Maceió',8.3,'Maceió',646,0],
- ['mcz','NWTs Estúdios',9.4,'Maceió',647,0],['mcz','Acqua Inn Maceió',8.8,'Ponta Verde',673,1],
- ['mcz','Ritz Suítes Grand Hotel Boutique',7.8,'Maceió',716,1],['mcz','Tambaqui Praia Hotel',9.3,'Costanera',731,1],
- ['mcz','Hotel Brisa Suites',9.2,'Frente a la playa Pajuçara',784,1],['mcz','Sais Beach Living Hotel',9.8,'Maceió',800,0],
- ['pdg','Pousada Naala',8.2,'Porto de Galinhas',491,1],['pdg','Pousada Hibiscus',8.1,'Porto de Galinhas',529,1],
- ['pdg','Pousada Praia de Porto',8.5,'Porto de Galinhas',531,1],['pdg','Espaço Viana',9.3,'Porto de Galinhas',574,1],
- ['pdg','Pousada Porto Verano',9.1,'Porto de Galinhas',575,1],['pdg','Pousada São Jorge',9.3,'Porto de Galinhas',588,1],
- ['pdg','Pousada Ondas do Mar',8.8,'Porto de Galinhas',599,1],['pdg','Kembali Hotel (solo adultos)',9.0,'Porto de Galinhas',743,1],
- ['pip','Brasil Tropical Village',9.4,'Pipa',595,1],['pip','Pousada Pipa Bela',9.5,'Pipa',630,1],
- ['pip','Xamã Senses',9.2,'Pipa',636,1],['pip','Pousada Arriba Pipa',9.3,'Pipa',643,1],
- ['pip','Pousada Cavalo Marinho',9.4,'Pipa',647,1],['pip','Sun Bay Hotéis Pipa',7.8,'Pipa',649,1],
- ['pip','Harmonia Flats',9.9,'Pipa',669,1],['pip','Pipa Lagoa Hotel',8.7,'Pipa',671,1],
- ['bzc','HANNA Búzios Al Mare Hotel',9.0,'Búzios',423,1],['bzc','Pousada Bemtevi em Búzios',8.2,'Ferradura',449,1],
- ['bzc','Gambá Casa Boutique',9.6,'Bosque de Geribá',453,1],['bzc','Pousada dos Coqueiros Búzios',8.4,'Cerca de Praia Tartaruga',476,1],
- ['bzc','Solar dos Corais',8.8,'Ferradura',479,1],
- ['arr','Pousada Paraíso dos Corais',7.8,'Arraial do Cabo',448,1,712332],['arr','Pousada Mirante da Prainha',8.7,'Cerca de Prainha',480,1,763039],
- ['arr','Pousada Xerxes',8.5,'Cerca de Praia Grande',481,1,764447],['arr','Pousada Bougainville',9.2,'Vila Canaã',485,1,770335],
- ['arr','Pousada Central de Arraial',9.6,'Centro',512,1,813092],['arr','Canoa dos Anjos Suítes',9.5,'Macedônia',543,1,863034],
- ['rio','Maroca Rio',8.6,'Copacabana',461,1,732864],['rio','ibis budget Rio de Janeiro',8.4,'Río de Janeiro',528,1,839718],
- ['rio','Jo&Joe Rio de Janeiro',9.2,'Cosme Velho',532,1,844693],['rio','Hotel Atlântico Rio',9.0,'Copacabana',568,1,902237],
- ['rio','Rondônia Palace Hotel',8.6,'Copacabana',580,1,921727]
+ ["fln", "Caravaggio Praia Hotel", 9.1, "Canasvieiras", 435, 1],
+ ["fln", "HANNA Marina's Palace Hotel", 8.2, "Canasvieiras", 458, 1],
+ ["fln", "The Bridge by Viva", 9.2, "Centro", 463, 0],
+ ["fln", "Hotel e Pousada Favareto", 9.1, "Ingleses", 481, 1],
+ ["fln", "Hotel Évora By Rede Sagres", 9.2, "Centro", 497, 1],
+ ["fln", "Hotel Ilhasul", 8.7, "Canasvieiras", 501, 1],
+ ["fln", "Hotel Boulevard Beach Canasvieiras", 8.5, "Canasvieiras", 522, 1],
+ ["fln", "Slaviero Hotel Ingleses Convention", 9.1, "Frente a la playa de Ingleses", 552, 1],
+ ["fln", "Pousada Asa Delta Jurerê", 9.3, "Jurerê", 364, 0],
+ ["fln", "Saint Germain - Lagoa da Conceição", 9.5, "Lagoa da Conceição", 379, 0],
+ ["mcz", "Reymar Express", 8.7, "Cerca del Parque Shopping", 641, 1, 1106365],
+ ["mcz", "Intercity Maceió", 8.3, "Ponta Verde", 652, 1, 1123953],
+ ["mcz", "Porto Kaeté", 9.6, "Jatiúca", 659, 1, 1136117],
+ ["mcz", "Marinas Maceió Hotel", 8.1, "Jatiúca", 677, 1, 1167831],
+ ["mcz", "Best Western Premier Maceió", 9.6, "Cerca de la playa", 710, 1, 1224134],
+ ["mcz", "Tambaqui Praia Hotel", 9.3, "Costanera", 739, 1, 1275181],
+ ["mcz", "Hotel Brisa Suites", 9.2, "Frente a la playa Pajuçara", 771, 1, 1330414],
+ ["mcz", "Acqua Inn Maceió", 8.8, "Ponta Verde", 803, 1, 1385292],
+ ["pdg", "Pousada Beach Garden", 8.4, "Cerca de la playa", 510, 1, 879118],
+ ["pdg", "Pousada Hibiscus", 8.1, "Cerca de la playa principal", 511, 1, 881937],
+ ["pdg", "Season Smart Flats", 8.8, "A 100 m del mar", 516, 0, 889412],
+ ["pdg", "Espaço ike", 9.8, "Porto de Galinhas", 525, 0, 906447],
+ ["pdg", "Suites Bouganville", 8.5, "Cerca del centro", 541, 1, 932366],
+ ["pdg", "Espaço Viana", 9.3, "Cerca de la playa", 559, 1, 963565],
+ ["pdg", "Pousada Sky Beach Flat", 9.2, "Porto de Galinhas", 570, 1, 982901],
+ ["pdg", "Pousada São Jorge", 9.3, "Cerca de la playa y el centro", 575, 1, 991751],
+ ["pip", "Qavi - Apartamento en el Centro de Pipa", 9.7, "Centro de Pipa", 722, 0],
+ ["pip", "Pousada Catavento", 9.2, "Pipa", 728, 0],
+ ["pip", "Hotel Tibau Lagoa", 8.5, "A 7 km del centro", 753, 1],
+ ["pip", "Pipa Lagoa Hotel", 8.7, "Laguna de Guaraíras", 763, 1],
+ ["pip", "Pousada Marajoara", 8.8, "Centro de Pipa", 790, 1],
+ ["pip", "Pousada dos Girassois", 9.4, "Cerca de Praia do Amor", 813, 1],
+ ["pip", "Serhs Villas da Pipa Hotel", 8.5, "Cerca de la playa del centro", 813, 1],
+ ["pip", "Pousada da Ladeira", 9.2, "Cerca de la playa central", 836, 1],
+ ["pip", "Oceana Suites Villas de Tibau", 9.6, "Tibau do Sul", 677, 0],
+ ["bzc", "Pousada Encanto Torrely", 9.1, "Búzios", 408, 0, 704182],
+ ["bzc", "Apa Pau Brasil", 8.5, "Cerca de Praia das Caravelas", 508, 1, 876460],
+ ["bzc", "Pousada Gammel Dansk", 8.8, "Cerca de playas y centro", 576, 0, 993966],
+ ["bzc", "Latitud Buzios Hotel", 8.8, "Cerca de Rua das Pedras", 582, 0, 1004376],
+ ["bzc", "Aroma do Mar", 8.8, "Cerca de Rua das Pedras", 586, 0, 1011000],
+ ["bzc", "Pousada Villa Baoba", 9.3, "Cerca de Playa Ferradura", 614, 1, 1058376],
+ ["bzc", "Pousada Águas Claras - Búzios", 9.5, "Cerca de Rua das Pedras", 658, 1, 1134922],
+ ["bzc", "Serena Búzios", 8.8, "Cerca de Playa Geribá", 662, 1, 1141473],
+ ["arr", "Pousada Xerxes", 8.5, "Cerca de Praia Grande", 470, 1, 810561],
+ ["arr", "Pousada Bougainville Suites", 9.2, "Vila Canaã", 470, 1, 811391],
+ ["arr", "Morada do Sol Suítes", 9.4, "Arraial do Cabo", 466, 0, 804042],
+ ["arr", "Sophia II Residence Inn", 8.4, "Cerca de Praia Grande", 515, 0, 888614],
+ ["arr", "Pousada Mirante da Prainha", 8.3, "Prainha", 523, 1, 901421],
+ ["arr", "Canoa dos Anjos Suites", 9.5, "Macedônia", 523, 1, 902149],
+ ["arr", "Pousada da Prainha", 9.2, "Cerca de Playa Prainha", 608, 1, 1048816],
+ ["arr", "Pousada Arraial Inn", 9.3, "Cerca de Praia Grande", 630, 1, 1087035],
+ ["rio", "Maroca Rio", 8.6, "Copacabana", 450, 1, 775731],
+ ["rio", "Mirasol Copacabana", 8.5, "Copacabana", 638, 1, 1100708],
+ ["rio", "Royal Rio Palace Hotel", 8.3, "Copacabana", 707, 1, 1220233],
+ ["rio", "Américas Granada Hotel", 8.7, "Centro", 523, 1, 901387],
+ ["rio", "Esuites Hotel Recreio Shopping", 8.8, "Recreio (lejos de Copacabana)", 501, 1, 863482],
+ ["rio", "Quality Rio Barra da Tijuca", 8.6, "Barra da Tijuca", 592, 1, 1020545]
 ].map(B).map((h,i)=>({...h,k:'h'+i}));
 const dById=Object.fromEntries(D.map(d=>[d.id,d]));
 const url=h=>S+dById[h.id].path+'?from=PSB&nw=true&currency=USD&hotel_name='+encodeURIComponent(h.h.replace(/ \(.*\)/,''));
 const durl=(d,bk)=>S+d.path+'?from=PSB&nw=true&currency=USD&sorting=total_price_ascending'+(bk?'&meal_plans=B':'');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>n.toLocaleString('es-AR');
-const rate=()=>+store.rate||1589;
+const rate=()=>+store.rate||1725;
 const arsOf=h=>h.ars||Math.round(h.p*rate());
 const av=i=>`<svg viewBox="0 0 120 120" aria-hidden="true"><use href="#av${i}"/></svg>`;
 const st={d:'',p:850,r:0,o:'p',b:false,f:false};
-let store={fav:{},votes:{},names:['Dannu','Ivo','Caro'],rate:1589};
+let store={fav:{},votes:{},names:['Dannu','Ivo','Caro'],rate:1725};
 const NM=['Dannu','Ivo','Caro'];
 try{const s=JSON.parse(localStorage.getItem('brasil27')||'null');if(s)store={...store,...s}}catch(e){}
+if(!store.rate||+store.rate===1589)store.rate=1725;
 store.names=store.names.map((n,i)=>!n||/^Amiga \d$/.test(n)?NM[i]:n);
 const save=()=>{try{localStorage.setItem('brasil27',JSON.stringify(store))}catch(e){}};
 const $=id=>document.getElementById(id);
@@ -453,7 +558,7 @@ $('names').innerHTML=store.names.map((n,i)=>`<label class="nm">${av(i)}<input ty
 $('dest').innerHTML=D.map(d=>`<article class="d" style="--dc:${d.c}"><header>${esc(d.name)}</header><div><p>${esc(d.txt)}</p><p><b>Vuelo:</b> ${esc(d.fl)}</p><p><b>Traslado:</b> ${esc(d.trf)}</p><p><a href="${durl(d,false)}" target="_blank" rel="noopener">Ver todas en Despegar</a> · <a href="${durl(d,true)}" target="_blank" rel="noopener">solo con desayuno</a></p></div></article>`).join('');
 
 
-const CAL=[["fln", 0, "U", 357, "Pousada Asa Delta Jurerê", 9.3, "EZE 05:29 Directo FLN 07:30 FLN 08:36 Directo AEP 10:47", 7], ["fln", 1, "U", 367, "Pousada Asa Delta Jurerê", 9.3, "EZE 05:30 Directo FLN 07:30 FLN 18:05 Directo AEP 20:20", 7], ["fln", 2, "U", 370, "Pousada Asa Delta Jurerê", 9.3, "EZE 05:30 Directo FLN 07:30 FLN 17:15 Directo AEP 19:30", 7], ["fln", 3, "U", 355, "Pousada Asa Delta Jurerê", 9.3, "EZE 05:30 Directo FLN 07:30 FLN 17:15 Directo AEP 19:30", 7], ["fln", 4, "U", 341, "Saint Germain - Lagoa da Conceição", 9.5, "EZE 05:29 Directo FLN 07:30 FLN 08:36 Directo AEP 10:53", 7], ["fln", 5, "U", 341, "Saint Germain - Lagoa da Conceição", 9.5, "EZE 05:29 Directo FLN 07:30 FLN 08:36 Directo AEP 10:47", 7], ["fln", 6, "U", 364, "Saint Germain - Lagoa da Conceição", 9.5, "AEP 20:30 Directo FLN 22:30 FLN 17:15 Directo AEP 19:30", 7], ["mcz", 0, "A", 1489463, "Piso junto al mar | Vista al mar", 8.5, "EZE 17:00 1 escala MCZ 01:25 +1 MCZ 06:05 1 escala AEP 14:00", 7], ["mcz", 1, "A", 956361, "Piso junto al mar | Vista al mar", 8.5, "AEP 19:00 Directo MCZ 23:35 MCZ 18:20 1 escala AEP 02:00 +1", 7], ["mcz", 2, "A", 1083483, "Piso junto al mar | Vista al mar", 8.5, "EZE 05:30 Directo MCZ 11:00 MCZ 12:10 Directo EZE 17:34", 7], ["mcz", 3, "A", 934550, "Piso junto al mar | Vista al mar", 8.5, "EZE 05:30 Directo MCZ 11:00 MCZ 12:10 Directo EZE 17:34", 7], ["mcz", 4, "A", 1098750, "Vacanze - Gales da Pajuçara", 8.6, "AEP 12:55 1 escala MCZ 23:00 MCZ 04:05 1 escala AEP 12:00", 7], ["mcz", 5, "A", 961179, "Vacanze - Gales da Pajuçara", 8.6, "EZE 05:30 Directo MCZ 11:00 MCZ 12:10 Directo EZE 17:34", 7], ["mcz", 6, "A", 901183, "Vacanze - Gales da Pajuçara", 8.6, "EZE 05:30 Directo MCZ 11:00 MCZ 12:10 Directo EZE 17:34", 7], ["pdg", 0, "A", 1136951, "Waikiki Garden - Centro de Porto", 9.6, "AEP 05:05 1 escala REC 12:15 REC 02:55 1 escala AEP 12:40", 7], ["pdg", 1, "A", 964708, "Hotel Aconchego Porto de Galinhas", 0.0, "EZE Directo REC · vuelta REC 1 escala AEP (horarios en Despegar)", 7], ["pdg", 2, "A", 784894, "Pousada Porto Amazonia", 8.6, "EZE 02:25 Directo REC 07:10 REC 18:10 1 escala AEP 02:00 +1", 7], ["pdg", 3, "A", 797741, "Flat em Maracaípe", 8.3, "AEP 21:45 1 escala REC 10:15 +1 REC 04:00 1 escala AEP 12:00", 6], ["pdg", 4, "A", 949852, "Flat em Maracaípe", 8.3, "EZE 05:53 Directo REC 10:55 REC 10:30 1 escala AEP 20:00", 7], ["pdg", 5, "A", 1011592, "Flat em Maracaípe", 8.3, "EZE 05:53 Directo REC 10:55 REC 11:05 Directo AEP 16:40", 7], ["pdg", 6, "A", 842035, "Flat em Maracaípe", 8.3, "AEP 18:10 1 escala REC 01:45 +1 REC 18:10 1 escala AEP 02:00 +1", 7], ["pip", 0, "U", 686, "Oceana Suites Villas de Tibau", 9.6, "AEP 04:15 Directo NAT 09:35 NAT 05:00 1 escala AEP 14:00", 7], ["pip", 1, "U", 583, "Flat Pipa Oceano", 8.2, "EZE 23:35 Directo NAT 04:50 +1 NAT 10:45 Directo AEP 16:30", 6], ["pip", 2, "U", 689, "Oceana Suites Villas de Tibau", 9.6, "AEP 04:15 Directo NAT 09:35 NAT 10:45 Directo AEP 16:30", 7], ["pip", 3, "U", 579, "Flat Pipa Oceano", 8.2, "AEP 04:15 Directo NAT 09:35 NAT 10:45 Directo AEP 16:30", 7], ["pip", 4, "U", 520, "Qavi - Apartamento en el Centro de Pipa", 8.9, "EZE 04:15 Directo NAT 09:35 NAT 10:45 Directo AEP 16:30", 7], ["pip", 5, "U", 521, "Qavi - Apartamento en el Centro de Pipa", 8.9, "AEP 04:15 Directo NAT 09:35 NAT 10:45 Directo AEP 16:30", 7], ["pip", 6, "U", 586, "Flat Pipa Oceano", 8.2, "EZE 04:15 Directo NAT 09:35 NAT 10:45 Directo AEP 16:30", 7], ["bzc", 0, "A", 739038, "Pousada Encanto Torrely", 9.1, "AEP 15:57 Directo GIG 18:55 GIG 05:10 Directo AEP 08:35", 7], ["bzc", 1, "A", 697198, "Pousada Encanto Torrely", 9.1, "AEP 09:40 Directo GIG 12:30 GIG 05:10 Directo AEP 08:35", 7], ["bzc", 2, "A", 712301, "Pousada Encanto Torrely", 9.1, "EZE 07:21 Directo GIG 10:25 GIG 05:10 Directo AEP 08:35", 7], ["bzc", 3, "A", 706599, "Pousada Encanto Torrely", 9.1, "AEP 15:57 Directo GIG 18:55 GIG 17:35 Directo AEP 21:00", 7], ["bzc", 4, "A", 587252, "Pousada Encanto Torrely", 9.1, "AEP 23:00 Directo GIG 01:50 +1 GIG 17:35 Directo AEP 21:00", 7], ["bzc", 5, "A", 610093, "Pousada Encanto Torrely", 9.1, "AEP 23:00 Directo GIG 01:50 +1 GIG 08:05 Directo AEP 11:30", 7], ["bzc", 6, "A", 631655, "Pousada Encanto Torrely", 9.1, "AEP 09:40 Directo GIG 12:25 GIG 05:10 Directo AEP 08:35", 7], ["arr", 0, "A", 824382, "Pousada Recanto Verdes Mares", 8.5, "AEP 15:57 Directo GIG 18:55 GIG 09:15 Directo AEP 12:40", 7], ["arr", 1, "A", 806438, "Pousada Recanto Verdes Mares", 8.5, "AEP 09:40 Directo GIG 12:30 GIG 05:10 Directo AEP 08:35", 7], ["arr", 2, "A", 805893, "Pousada Mirante da Prainha", 8.7, "EZE 07:21 Directo GIG 10:25 GIG 05:10 Directo AEP 08:35", 7], ["arr", 3, "A", 807248, "Pousada Mirante da Prainha", 8.7, "AEP 15:57 Directo GIG 18:55 GIG 17:35 Directo AEP 21:00", 7], ["arr", 4, "A", 694407, "Golden Lake Residence Apart Hotel", 8.8, "AEP 23:00 Directo GIG 01:50 +1 GIG 05:10 Directo AEP 08:35", 7], ["arr", 5, "A", 724858, "Pousada Mirante da Prainha", 8.7, "AEP 23:00 Directo GIG 01:50 +1 GIG 08:05 Directo AEP 11:30", 7], ["arr", 6, "A", 752237, "Pousada Mirante da Prainha", 8.7, "AEP 09:40 Directo GIG 12:25 GIG 05:10 Directo AEP 08:35", 7], ["rio", 0, "A", 907113, "Jo&Joe Rio de Janeiro Largo do Boticário", 9.2, "AEP 15:57 Directo GIG 18:55 GIG 09:15 Directo AEP 12:40", 7], ["rio", 1, "A", 717943, "Maracanã Hostel Sport Bar", 8.9, "AEP 09:40 Directo GIG 12:30 GIG 05:10 Directo AEP 08:35", 7], ["rio", 2, "A", 777960, "Maroca Rio", 8.6, "EZE 07:21 Directo GIG 10:25 GIG 05:10 Directo AEP 08:35", 7], ["rio", 3, "A", 777549, "Maroca Rio", 8.6, "AEP 15:57 Directo GIG 18:55 GIG 09:15 Directo AEP 12:40", 7], ["rio", 4, "A", 663826, "Maroca Rio", 8.6, "AEP 23:00 Directo GIG 01:50 +1 GIG 05:10 Directo AEP 08:35", 7], ["rio", 5, "A", 692633, "Maroca Rio", 8.6, "AEP 23:00 Directo GIG 01:50 +1 GIG 08:05 Directo AEP 11:30", 7], ["rio", 6, "A", 718422, "Maroca Rio", 8.6, "AEP 09:40 Directo GIG 12:25 GIG 05:10 Directo AEP 08:35", 7]];
+const CAL=[["fln", 0, "U", 374, "Pousada Asa Delta Jurerê", 9.3, "EZE 17:29 Directo FLN 19:30 FLN 08:36 Directo AEP 10:47", 7], ["fln", 1, "U", 376, "Pousada Asa Delta Jurerê", 9.3, "EZE 17:29 Directo FLN 19:30 FLN 18:05 Directo AEP 20:20", 7], ["fln", 2, "U", 379, "Pousada Asa Delta Jurerê", 9.3, "EZE 05:30 Directo FLN 07:30 FLN 17:15 Directo AEP 19:30", 7], ["fln", 3, "U", 364, "Pousada Asa Delta Jurerê", 9.3, "EZE 05:30 Directo FLN 07:30 FLN 17:15 Directo AEP 19:30", 7], ["fln", 4, "U", 349, "Saint Germain - Lagoa da Conceição", 9.5, "EZE 05:29 Directo FLN 07:30 FLN 08:36 Directo AEP 10:53", 7], ["fln", 5, "U", 349, "Saint Germain - Lagoa da Conceição", 9.5, "EZE 12:19 Directo FLN 14:20 FLN 08:36 Directo AEP 10:47", 7], ["fln", 6, "U", 384, "Saint Germain - Lagoa da Conceição", 9.5, "AEP 20:30 Directo FLN 22:30 FLN 08:36 Directo AEP 10:47", 7], ["mcz", 0, "A", 1268581, "Piso junto al mar | Vista al mar", 8.5, "EZE 17:00 1 escala MCZ 01:25 +1 MCZ 11:20 1 escala AEP 20:00", 7], ["mcz", 1, "A", 966808, "Piso junto al mar | Vista al mar", 8.5, "AEP 19:00 Directo MCZ 23:35 MCZ 04:10 1 escala AEP 12:00", 7], ["mcz", 2, "A", 1163713, "Piso junto al mar | Vista al mar", 8.5, "EZE 05:30 Directo MCZ 11:00 MCZ 12:10 Directo EZE 17:34", 7], ["mcz", 3, "A", 993742, "Piso junto al mar | Vista al mar", 8.5, "EZE 05:30 Directo MCZ 11:00 MCZ 12:10 Directo EZE 17:34", 7], ["mcz", 4, "A", 1122826, "Piso junto al mar | Vista al mar", 8.5, "EZE 05:30 Directo MCZ 11:00 MCZ 04:05 1 escala AEP 12:00", 7], ["mcz", 5, "A", 1077969, "Piso junto al mar | Vista al mar", 8.5, "EZE 05:30 Directo MCZ 11:00 MCZ 12:10 Directo EZE 17:34", 7], ["mcz", 6, "A", 1043882, "Edifício Time Maceió by QAVI", 9.7, "EZE 05:30 Directo MCZ 11:00 MCZ 12:10 Directo EZE 17:34", 7], ["pdg", 0, "A", 921058, "Flat em Maracaípe", 8.3, "AEP 21:45 1 escala REC 10:10 +1 REC 04:00 1 escala EZE 16:00", 6], ["pdg", 1, "A", 938797, "Pousada Porto Amazonia", 8.6, "AEP 11:45 1 escala REC 20:40 REC 17:55 1 escala AEP 02:00 +1", 7], ["pdg", 2, "A", 850628, "Pousada Porto Amazonia", 8.6, "EZE 05:53 Directo REC 10:55 REC 18:10 1 escala AEP 02:00 +1", 7], ["pdg", 3, "A", 814867, "Flat em Maracaípe", 8.3, "AEP 21:45 1 escala REC 10:15 +1 REC 04:00 1 escala AEP 12:00", 6], ["pdg", 4, "A", 896380, "Flat em Maracaípe", 8.3, "EZE 05:53 Directo REC 10:55 REC 10:30 1 escala AEP 20:00", 7], ["pdg", 5, "A", 995465, "Flat em Maracaípe", 8.3, "EZE 05:53 Directo REC 10:55 REC 17:05 1 escala EZE 01:15 +1", 7], ["pdg", 6, "A", 838960, "Flat em Maracaípe", 8.3, "AEP 18:10 1 escala REC 01:45 +1 REC 18:10 1 escala AEP 02:00 +1", 7], ["pip", 0, "U", 682, "Oceana Suites Villas de Tibau", 9.6, "AEP 04:15 Directo NAT 09:35 NAT 05:00 1 escala AEP 14:00", 7], ["pip", 1, "U", 655, "Oceana Suites Villas de Tibau", 9.6, "EZE 07:10 Directo NAT 12:45 NAT 10:45 Directo AEP 16:30", 7], ["pip", 2, "U", 685, "Oceana Suites Villas de Tibau", 9.6, "AEP 04:15 Directo NAT 09:35 NAT 10:45 Directo AEP 16:30", 7], ["pip", 3, "U", 677, "Oceana Suites Villas de Tibau", 9.6, "AEP 04:15 Directo NAT 09:35 NAT 10:45 Directo AEP 16:30", 7], ["pip", 4, "U", 574, "Qavi - Apartamento en el Centro de Pipa", 8.9, "EZE 04:15 Directo NAT 09:35 NAT 10:45 Directo AEP 16:30", 7], ["pip", 5, "U", 535, "Qavi - Apartamento en el Centro de Pipa", 8.9, "AEP 04:15 Directo NAT 09:35 NAT 10:45 Directo AEP 16:30", 7], ["pip", 6, "U", 616, "Flat Pipa Oceano", 8.2, "EZE 04:15 Directo NAT 09:35 NAT 10:45 Directo AEP 16:30", 7], ["bzc", 0, "A", 761872, "Pousada Encanto Torrely", 9.1, "AEP 15:57 Directo GIG 18:55 GIG 05:10 Directo AEP 08:35", 7], ["bzc", 1, "A", 695054, "Pousada Encanto Torrely", 9.1, "AEP 22:00 Directo GIG 00:50 +1 GIG 05:10 Directo AEP 08:35", 7], ["bzc", 2, "A", 709947, "Pousada Encanto Torrely", 9.1, "EZE 07:21 Directo GIG 10:25 GIG 05:10 Directo AEP 08:35", 7], ["bzc", 3, "A", 704182, "Pousada Encanto Torrely", 9.1, "AEP 15:57 Directo GIG 18:55 GIG 05:10 Directo AEP 08:35", 7], ["bzc", 4, "A", 655587, "Pousada Encanto Torrely", 9.1, "AEP 23:00 Directo GIG 01:50 +1 GIG 05:10 Directo AEP 08:35", 7], ["bzc", 5, "A", 619234, "Pousada Encanto Torrely", 9.1, "AEP 23:00 Directo GIG 01:50 +1 GIG 14:50 Directo AEP 18:10", 7], ["bzc", 6, "A", 675357, "Pousada Encanto Torrely", 9.1, "AEP 23:00 Directo GIG 01:50 +1 GIG 05:10 Directo AEP 08:35", 7], ["arr", 0, "A", 854301, "Pousada Recanto Verdes Mares", 8.5, "AEP 15:57 Directo GIG 18:55 GIG 05:10 Directo AEP 08:35", 7], ["arr", 1, "A", 797784, "Pousada Recanto Verdes Mares", 8.5, "AEP 22:00 Directo GIG 00:50 +1 GIG 05:10 Directo AEP 08:35", 7], ["arr", 2, "A", 811155, "Pousada Xerxes", 8.5, "EZE 07:21 Directo GIG 10:25 GIG 05:10 Directo AEP 08:35", 7], ["arr", 3, "A", 804042, "Morada do Sol Suítes", 9.4, "AEP 15:57 Directo GIG 18:55 GIG 05:10 Directo AEP 08:35", 7], ["arr", 4, "A", 756646, "Golden Lake Residence Apart Hotel", 8.8, "AEP 23:00 Directo GIG 01:50 +1 GIG 05:10 Directo AEP 08:35", 7], ["arr", 5, "A", 727977, "Golden Lake Residence Apart Hotel", 8.8, "AEP 23:00 Directo GIG 01:50 +1 GIG 14:50 Directo AEP 18:10", 7], ["arr", 6, "A", 789899, "Golden Lake Residence Apart Hotel", 8.8, "AEP 23:00 Directo GIG 01:50 +1 GIG 05:10 Directo AEP 08:35", 7], ["rio", 0, "A", 843691, "Hostel Casa 8", 8.5, "AEP 15:57 Directo GIG 18:55 GIG 05:10 Directo AEP 08:35", 7], ["rio", 1, "A", 712607, "Maracanã Hostel Sport Bar", 8.9, "AEP 22:00 Directo GIG 00:50 +1 GIG 05:10 Directo AEP 08:35", 7], ["rio", 2, "A", 777273, "Maroca Rio", 8.6, "EZE 07:21 Directo GIG 10:25 GIG 05:10 Directo AEP 08:35", 7], ["rio", 3, "A", 775731, "Maroca Rio", 8.6, "AEP 15:57 Directo GIG 18:55 GIG 05:10 Directo AEP 08:35", 7], ["rio", 4, "A", 732725, "Maroca Rio", 8.6, "AEP 23:00 Directo GIG 01:50 +1 GIG 05:10 Directo AEP 08:35", 7], ["rio", 5, "A", 701281, "Maroca Rio", 8.6, "AEP 23:00 Directo GIG 01:50 +1 GIG 14:50 Directo AEP 18:10", 7], ["rio", 6, "A", 761674, "Maroca Rio", 8.6, "AEP 23:00 Directo GIG 01:50 +1 GIG 05:10 Directo AEP 08:35", 7]];
 const DAYS=[0,1,2,3,4,5,6].map(i=>{const a=new Date(2027,2,26+i),b=new Date(2027,2,33+i);return{a,b}});
 const wd=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
 const fd=d=>`${wd[d.getDay()]} ${d.getDate()}/${d.getMonth()+1}`;
